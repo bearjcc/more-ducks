@@ -356,7 +356,6 @@ function highlightSelectedTab() {
   });
 }
 
-/** @param {string} panel */
 function showPanelSurfaces(panel) {
   selectedPanelTab = panel;
   if (els.sheetTitle) els.sheetTitle.textContent = PANEL_TITLES[panel] || "Panel";
@@ -399,6 +398,29 @@ function initHudChrome() {
 /** Close management panel (chat-only layout). */
 export function closeTab() {
   setViewMode("chat");
+}
+
+/**
+ * Open a dock panel without same-tab toggle (tests, capture scripts).
+ * @param {string} name
+ * @param {"chat"|"split"|"manage"} [mode]
+ */
+export function openPanel(name, mode = "split") {
+  if (!name) {
+    closeTab();
+    return;
+  }
+  selectedPanelTab = name;
+  let next = mode;
+  if (!usesPortraitSheet() && next === "manage") next = "split";
+  if (getViewMode() === "chat") {
+    setViewMode(next);
+    return;
+  }
+  document.body.dataset.viewMode = next;
+  showPanelSurfaces(name);
+  document.body.dataset.panelOpen = name;
+  syncViewModeChrome();
 }
 
 /** @param {string|null|undefined} name */

@@ -999,42 +999,44 @@ body[data-panel-open] .panel-header {
 
 .dock { order: -1; }
 
-/* ponytail: per-tab hues remix atomic 500s so dock keys read as separate buttons */
-.tab[data-tab="dashboard"] {
-  --tab-bg: color-mix(in oklch, var(--bread-500) 75%, var(--text));
-  --tab-active: color-mix(in oklch, var(--bread-500) 55%, var(--text));
-  --tab-ink: var(--on-primary);
-  --tab-dock-label: color-mix(in oklch, var(--reeds-800) 85%, var(--bread-900));
-}
-.tab[data-tab="flock"] {
-  --tab-bg: color-mix(in oklch, var(--water-500) 70%, var(--grass-500));
-  --tab-active: color-mix(in oklch, var(--water-500) 50%, var(--grass-500));
-  --tab-ink: var(--on-primary);
-  --tab-dock-label: color-mix(in oklch, var(--reeds-800) 90%, var(--grass-900));
-}
-.tab[data-tab="hype"] {
-  --tab-bg: color-mix(in oklch, var(--sunlight-500) 65%, var(--bread-500));
-  --tab-active: color-mix(in oklch, var(--sunlight-500) 45%, var(--bread-500));
-  --tab-ink: var(--text);
-  --tab-dock-label: color-mix(in oklch, var(--reeds-800) 82%, var(--bread-900));
-}
-.tab[data-tab="upgrades"] {
-  --tab-bg: color-mix(in oklch, var(--grass-500) 70%, var(--text));
-  --tab-active: color-mix(in oklch, var(--grass-500) 50%, var(--text));
-  --tab-ink: var(--on-primary);
-  --tab-dock-label: color-mix(in oklch, var(--reeds-800) 88%, var(--grass-900));
-}
-.tab[data-tab="regions"] {
-  --tab-bg: color-mix(in oklch, var(--water-500) 60%, var(--reeds-500));
-  --tab-active: color-mix(in oklch, var(--water-500) 45%, var(--reeds-500));
-  --tab-ink: var(--on-primary);
-  --tab-dock-label: color-mix(in oklch, var(--reeds-800) 85%, var(--water-900));
-}
-.tab[data-tab="collections"] {
-  --tab-bg: color-mix(in oklch, var(--reeds-500) 55%, var(--water-500));
-  --tab-active: color-mix(in oklch, var(--reeds-500) 40%, var(--grass-500));
-  --tab-ink: var(--on-primary);
-  --tab-dock-label: color-mix(in oklch, var(--reeds-800) 86%, var(--water-900));
+/* ponytail: per-tab hues for portrait dock only (laptop uses quiet tabs at min-width 900px). */
+@media (max-width: 899px) {
+  .tab[data-tab="dashboard"] {
+    --tab-bg: color-mix(in oklch, var(--bread-500) 75%, var(--text));
+    --tab-active: color-mix(in oklch, var(--bread-500) 55%, var(--text));
+    --tab-ink: var(--on-primary);
+    --tab-dock-label: color-mix(in oklch, var(--reeds-800) 85%, var(--bread-900));
+  }
+  .tab[data-tab="flock"] {
+    --tab-bg: color-mix(in oklch, var(--water-500) 70%, var(--grass-500));
+    --tab-active: color-mix(in oklch, var(--water-500) 50%, var(--grass-500));
+    --tab-ink: var(--on-primary);
+    --tab-dock-label: color-mix(in oklch, var(--reeds-800) 90%, var(--grass-900));
+  }
+  .tab[data-tab="hype"] {
+    --tab-bg: color-mix(in oklch, var(--sunlight-500) 65%, var(--bread-500));
+    --tab-active: color-mix(in oklch, var(--sunlight-500) 45%, var(--bread-500));
+    --tab-ink: var(--text);
+    --tab-dock-label: color-mix(in oklch, var(--reeds-800) 82%, var(--bread-900));
+  }
+  .tab[data-tab="upgrades"] {
+    --tab-bg: color-mix(in oklch, var(--grass-500) 70%, var(--text));
+    --tab-active: color-mix(in oklch, var(--grass-500) 50%, var(--text));
+    --tab-ink: var(--on-primary);
+    --tab-dock-label: color-mix(in oklch, var(--reeds-800) 88%, var(--grass-900));
+  }
+  .tab[data-tab="regions"] {
+    --tab-bg: color-mix(in oklch, var(--water-500) 60%, var(--reeds-500));
+    --tab-active: color-mix(in oklch, var(--water-500) 45%, var(--reeds-500));
+    --tab-ink: var(--on-primary);
+    --tab-dock-label: color-mix(in oklch, var(--reeds-800) 85%, var(--water-900));
+  }
+  .tab[data-tab="collections"] {
+    --tab-bg: color-mix(in oklch, var(--reeds-500) 55%, var(--water-500));
+    --tab-active: color-mix(in oklch, var(--reeds-500) 40%, var(--grass-500));
+    --tab-ink: var(--on-primary);
+    --tab-dock-label: color-mix(in oklch, var(--reeds-800) 86%, var(--water-900));
+  }
 }
 
 .tabs {
@@ -1067,9 +1069,6 @@ body[data-panel-open] .panel-header {
   background: var(--tab-active, var(--primary));
   color: var(--tab-ink, var(--on-primary));
   box-shadow: inset 0 3px 0 var(--highlight-a82);
-}
-.dock .tab.is-active {
-  background: unset;
 }
 .tab:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
 .tab.is-locked {
@@ -3043,6 +3042,8 @@ body[data-act-tier="empire"] .chat-thread {
     border-radius: 0;
     box-shadow: none;
   }
+  /* Coloured ponytail dock tabs: phone width only (wide laptop keeps quiet tabs in min-width 900px block). */
+  @media (max-width: 899px) {
   .dock .tab {
     flex: 1;
     display: flex;
@@ -3165,6 +3166,7 @@ body[data-act-tier="empire"] .chat-thread {
   }
   [data-time="night"] .dock .tab[data-tab="regions"].is-active .tab__label {
     color: var(--highlight);
+  }
   }
 
   .panel-toolbar {
@@ -3293,7 +3295,7 @@ body[data-act-tier="empire"] .chat-thread {
   .gamewin.is-exiting { animation: none; }
 }
 
-@media (max-width: 560px), (max-aspect-ratio: 1 / 1) {
+@media (max-width: 560px), (max-aspect-ratio: 1 / 1) and (max-width: 899px) {
   [data-time="night"] .dock .tab.is-active {
     background-color: color-mix(in oklch, var(--water-700) 52%, var(--tab-active, var(--primary)) 48%) !important;
     background-image: none !important;
@@ -3332,3 +3334,80 @@ body.force-reduce-motion .card.is-purchased,
 body.force-reduce-motion .dash-stat--hype.is-decaying .dash-stat__value,
 body.force-reduce-motion .dash-stat--hype.is-decaying .dash-stat__icon,
 body.force-reduce-motion .stage__hint { animation: none !important; }
+
+/* Laptop dock (1440×900 is still max-aspect-ratio 1/1): quiet tabs, shared ink, stroke icons. */
+@media (min-width: 900px) {
+  main.app section.panels nav.dock .tab,
+  main.app section.panels nav.dock .tab.is-active {
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    box-shadow: none !important;
+    filter: none !important;
+  }
+  .panels .dock .tabs {
+    gap: 4px;
+    padding: 6px 8px 4px;
+    border-bottom: 1px solid var(--row-divider);
+    background: var(--panel-sheet-bg);
+  }
+  .panels .dock .tab[data-tab] {
+    --tab-bg: transparent;
+    --tab-active: color-mix(in oklch, var(--water-500) 26%, var(--panel-sheet-bg));
+    --tab-ink: var(--ink);
+  }
+  .panels .dock .tab {
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    min-height: 52px;
+    padding: 4px 6px;
+    border-radius: 8px;
+    color: var(--muted);
+    font-size: 0.68rem;
+    font-weight: 600;
+    box-shadow: none !important;
+    filter: none;
+  }
+  .panels .dock .tab:not(.is-active) {
+    background: none !important;
+  }
+  main.app section.panels nav.dock button.tab.is-active {
+    color: var(--ink) !important;
+    box-shadow: inset 0 -2px 0 var(--grass-600) !important;
+    margin-top: 0 !important;
+    padding-top: 4px !important;
+    filter: none !important;
+  }
+  .panels .dock .tab.is-active .tab__label {
+    color: var(--ink) !important;
+    text-shadow: none;
+  }
+  .panels .dock .tab:not(.is-active) .tab__label {
+    color: var(--muted);
+  }
+  .panels .dock .tab__icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 0;
+  }
+  .panels .dock .tab__icon .gw-icon {
+    width: 1.2em;
+    height: 1.2em;
+  }
+  .panels .dock .tab__label {
+    display: block;
+    line-height: 1.1;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .panels .dock .tab.is-locked {
+    opacity: 0.45;
+    filter: none;
+  }
+}

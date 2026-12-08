@@ -121,6 +121,75 @@ try {
     }
     await page.close();
   }
+  // Wide layout: dock tabs in .panels — label contrast on each active tab.
+  for (const night of [false, true]) {
+    const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+    await page.addInitScript(captureHelper);
+    await page.goto(`http://127.0.0.1:${PORT}/?v=wide-tabs`, { waitUntil: "domcontentloaded" });
+    await page.waitForFunction(() => window.__mdCapture && window.MoreDucks?.engine, null, {
+      timeout: 15000,
+    });
+    const intro = page.locator(".modal-overlay:not([hidden]) .modal__btn");
+    if (await intro.count()) await intro.click();
+    await page.evaluate(async () => {
+      document.body.dataset.started = "1";
+      await window.__mdCapture.playMidGame();
+    });
+    if (night) {
+      await page.evaluate(async () => {
+        const { applyTimeOfDay } = await import("/src/ui/theme.js");
+        applyTimeOfDay("night");
+      });
+      await page.waitForTimeout(350);
+    }
+    const tabs = ["dashboard", "flock", "upgrades", "hype", "collections"];
+    for (const tab of tabs) {
+      await page.evaluate(async (t) => {
+        const { openPanel } = await import("/src/ui/render.js");
+        openPanel(t, "split");
+      }, tab);
+      await page.waitForTimeout(200);
+      const sample = await page.evaluate((t) => {
+        const el = document.querySelector(`.panels .dock .tab[data-tab="${t}"]`);
+        const label = el?.querySelector(".tab__label");
+        const icon = el?.querySelector(".tab__icon .gw-icon");
+        const band = document.querySelector(".panels .dock .tabs");
+        if (!el || !label || !band) return { error: "missing tab" };
+        const tabBg = getComputedStyle(el).backgroundColor;
+        const bandBg = getComputedStyle(band).backgroundColor;
+        const bg =
+          tabBg.includes("0, 0, 0, 0") || tabBg === "rgba(0, 0, 0, 0)"
+            ? bandBg
+            : tabBg;
+        return {
+          tab: t,
+          fg: getComputedStyle(label).color,
+          bg,
+          hasIcon: Boolean(icon),
+        };
+      }, tab);
+      const mode = night ? "wide night" : "wide day";
+      if (sample.error) {
+        console.error(`  ✗ ${mode} ${tab}: ${sample.error}`);
+        failed++;
+        continue;
+      }
+      if (!sample.hasIcon) {
+        console.error(`  ✗ ${mode} ${tab}: missing stroke tab icon`);
+        failed++;
+        continue;
+      }
+      const ratio = contrastRatio(sample.fg, sample.bg);
+      if (!Number.isFinite(ratio) || ratio < 4.5) {
+        console.error(`  ✗ ${mode} active ${tab}: label ${String(ratio)}:1 (need 4.5:1)`);
+        failed++;
+      } else {
+        console.log(`  ✓ ${mode} active ${tab}: ${ratio.toFixed(2)}:1 + SVG icon`);
+      }
+    }
+    await page.close();
+  }
+
   await browser.close();
 } finally {
   server.kill("SIGTERM");

@@ -65,13 +65,13 @@ export const iconPaste = () =>
 export const iconTrash = () =>
   svg('<path d="M4 7h16M9 7V5h6v2M6 7l1 14h10l1-14"/>');
 
-/** Rubber-duck profile — matches approved app icon (round head, beak, body/tail). */
+/** Rubber-duck side profile (stroke only): round head, flat beak, body + tail bump. */
 export const iconDuck = () =>
   svg(
-    '<circle cx="10.2" cy="10" r="5.2"/>' +
-      '<circle cx="8.6" cy="9.2" r="0.9" fill="currentColor" stroke="none"/>' +
-      '<path d="M14.8 9.4c2.4-.4 5 .6 5.6 2.6-.5 1.7-2.6 2.6-5.2 2.2"/>' +
-      '<path d="M5.8 13.8c-1.4 2.8-.6 6.2 4.6 7.2 4.8 1 7.4-1.6 8-4.4.6-2.8-2.6-4.6-6.4-5.1-2.2-.3-4.2.4-6.2 2.3z"/>',
+    '<circle cx="8.5" cy="12.5" r="4.25"/>' +
+      '<path d="M12.75 11.75h6.1a.55.55 0 010 1.1h-6.1"/>' +
+      '<path d="M4.35 16.4c-1.25 2.05-.05 4.65 3.55 5.4 2.75.55 5.1-.55 6.05-2.65 1-2.35-1.7-3.85-4.15-4.25-2.1-.35-3.95.5-5.45 1.5z"/>' +
+      '<path d="M3.25 15.35c-.95 1.2-.55 2.85.85 3.35"/>',
     "gw-icon gw-icon--duck",
   );
 
