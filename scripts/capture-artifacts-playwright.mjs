@@ -141,7 +141,7 @@ async (page) => {
     meta.upgradeLevels = { steadybeak: 1, autofeeder: 1 };
     meta.autoFeederOwned = true;
     meta.era = 4;
-    meta.answerdexSeen = ["Quack?", "Quack quack", "Quack quack quack"];
+    meta.answerdexSeen = ["🦆🔥", "🦆👑", "🦆💦"];
     meta.dexUnlocked = ["mallard", "rubber", "decoy", "downy"];
     meta.regionsUnlocked = ["home", "europe", "asia", "australia", "ocean", "space"];
     engine.currency("coins").incrementBy(500000000);

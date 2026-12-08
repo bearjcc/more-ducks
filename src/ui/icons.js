@@ -65,14 +65,32 @@ export const iconPaste = () =>
 export const iconTrash = () =>
   svg('<path d="M4 7h16M9 7V5h6v2M6 7l1 14h10l1-14"/>');
 
-/** Rubber-duck side profile (stroke only): round head, flat beak, body + tail bump. */
+/** Favicon duck bust (b-favicon-mark), stroke outline at favicon proportions. */
+const DUCK_MARK =
+  ' xmlns="http://www.w3.org/2000/svg" viewBox="76 74 402 490" fill="none" stroke="currentColor" stroke-width="32" stroke-linecap="round" stroke-linejoin="round"';
+
+/** @param {string} inner @param {string} [cls] @param {string} [ns] */
+function svgMark(inner, cls = "gw-icon", ns = DUCK_MARK) {
+  return `<svg class="${cls}"${ns} aria-hidden="true">${inner}</svg>`;
+}
+
 export const iconDuck = () =>
-  svg(
-    '<circle cx="8.5" cy="12.5" r="4.25"/>' +
-      '<path d="M12.75 11.75h6.1a.55.55 0 010 1.1h-6.1"/>' +
-      '<path d="M4.35 16.4c-1.25 2.05-.05 4.65 3.55 5.4 2.75.55 5.1-.55 6.05-2.65 1-2.35-1.7-3.85-4.15-4.25-2.1-.35-3.95.5-5.45 1.5z"/>' +
-      '<path d="M3.25 15.35c-.95 1.2-.55 2.85.85 3.35"/>',
+  svgMark(
+    '<circle cx="236" cy="214" r="136"/>' +
+      '<path d="M344 196 C404 190 470 204 478 234 C486 266 432 288 352 282 Z"/>' +
+      '<path d="M132 290 C100 370 84 440 76 560 H424 C420 460 392 392 340 320 Z"/>' +
+      '<circle cx="248" cy="170" r="13" fill="currentColor" stroke="none"/>',
     "gw-icon gw-icon--duck",
+  );
+
+/** Smaller head, same mark — duckling / bootcamp. */
+const iconDuckling = () =>
+  svgMark(
+    '<circle cx="236" cy="228" r="118"/>' +
+      '<path d="M338 212 C392 208 450 218 458 242 C466 268 418 284 348 278 Z"/>' +
+      '<path d="M148 310 C122 375 110 430 104 500 H396 C392 418 368 360 322 298 Z"/>' +
+      '<circle cx="246" cy="188" r="11" fill="currentColor" stroke="none"/>',
+    "gw-icon gw-icon--duckling",
   );
 
 export const iconStrike = () =>
@@ -123,10 +141,12 @@ export function iconForTab(tab) {
 // ── Card icons (shop / upgrades / hype / regions) ───────────────────────────
 
 const iconBolt = () => svg('<path d="M13 2L3 14h8l-1 8 10-12h-8l1-8z"/>');
-const iconBox = () => svg('<path d="M4 7h16v13H4z"/><path d="M4 7l8 5 8-5"/>');
 const iconHand = () => svg('<path d="M7 11V6a1.5 1.5 0 013 0v5M10 11V5a1.5 1.5 0 013 0v6M13 11V6a1.5 1.5 0 013 0v8c0 4-3 7-7 7H9"/>');
-const iconGrad = () => svg('<path d="M3 9l9-5 9 5-9 5-9-5z"/><path d="M6 12v4c0 2 3 3 6 3s6-1 6-3v-4"/>');
-const iconBaguette = () => svg('<path d="M5 14c2-4 5-7 10-7 3 0 5 2 5 5 0 4-4 7-9 7-4 0-7-2-6-5z"/>');
+const iconCrumb = () => iconBread();
+const iconNest = () =>
+  svg(
+    '<path d="M5 14c2-6 6-9 12-9s10 3 12 9"/><ellipse cx="12" cy="14" rx="9" ry="4"/><circle cx="12" cy="13" r="2.5"/>',
+  );
 const iconRuler = () => svg('<path d="M4 16l12-12 4 4-12 12H4v-4z"/>');
 const iconScale = () => svg('<path d="M12 3v15"/><path d="M5 8h14"/><path d="M6 8l-3 6h6L6 8zM18 8l-3 6h6l-3-6z"/>');
 const iconUnlock = () => svg('<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0"/>');
@@ -138,13 +158,11 @@ const iconFactory = () => svg('<path d="M3 21V9l5 3V9l5 3V5l8 4v12H3z"/>');
 const iconSatellite = () => svg('<path d="M4 12l4-4 8 8-4 4-8-8z"/><path d="M16 6l2 2M18 4l2 2"/>');
 const iconInfinity = () => svg('<path d="M6 12c0-3 2-5 5-5 2 0 3.5 1.2 4.5 3 1-1.8 2.5-3 4.5-3 3 0 5 2 5 5s-2 5-5 5c-2 0-3.5-1.2-4.5-3-1 1.8-2.5 3-4.5 3-3 0-5-2-5-5z"/>');
 const iconSpiral = () => svg('<path d="M12 6a6 6 0 016 6 6 6 0 01-6 6"/><circle cx="12" cy="12" r="2"/>');
-const iconChick = () => iconDuck();
+const iconChick = () => iconDuckling();
 const iconRepeat = () => svg('<path d="M7 7h11v4M17 17H6v-4"/><path d="M7 11l-3-3 3-3M17 13l3 3-3 3"/>');
 const iconDoc = () => svg('<path d="M8 3h8l4 4v14H8V3z"/><path d="M16 3v5h5"/>');
 const iconChain = () => svg('<path d="M9 12a3 3 0 106 0 3 3 0 10-6 0M6 12H4a2 2 0 010-4h2M18 12h2a2 2 0 000-4h-2"/>');
-const iconWifi = () => svg('<path d="M5 12.5a11 11 0 0114 0M8.5 16a6 6 0 017 0M12 20h.01"/>');
 const iconUtensils = () => svg('<path d="M6 4v8M10 4v16M14 4v6a3 3 0 003 3v7"/>');
-const iconBagel = () => svg('<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/>');
 const iconTemple = () => svg('<path d="M4 20h16M6 20V10l6-5 6 5v10"/><path d="M9 20v-4h6v4"/>');
 const iconBriefcase = () => svg('<rect x="4" y="8" width="16" height="12" rx="2"/><path d="M9 8V6a3 3 0 016 0v2"/>');
 const iconFlip = () => svg('<path d="M7 7h12M7 17h12"/><path d="M16 5l3 2-3 2M8 19l-3-2 3-2"/>');
@@ -162,8 +180,8 @@ const iconRocket = () => svg('<path d="M12 3c3 3 4 7 4 11l-2 7-2-7c0-4 1-8 4-11z
 
 /** @type {Record<string, () => string>} */
 const PRODUCER_ICONS = {
-  duckling: iconChick,
-  nestbox: iconBox,
+  duckling: iconDuckling,
+  nestbox: iconNest,
   breeder: iconHeart,
   pondfarm: iconBucket,
   hatchery: iconFactory,
@@ -181,15 +199,15 @@ export function iconForProducer(id) {
 const UPGRADE_ICONS = {
   steadybeak: iconHand,
   quickquack: iconBolt,
-  promptcache: iconBox,
+  promptcache: iconCrumb,
   autofeeder: iconBread,
-  ducklingcamp: iconGrad,
-  stalebread: iconBaguette,
-  nestopt: iconRuler,
+  ducklingcamp: iconDuckling,
+  stalebread: iconCrumb,
+  nestopt: iconNest,
   quantweights: iconScale,
   opensource: iconUnlock,
   distilled: iconFlask,
-  syntheticcrumbs: iconFlask,
+  syntheticcrumbs: iconCrumb,
   alignment: iconCompass,
   scalinglaws: iconTrendUp,
   pondexpansion: iconBucket,
@@ -197,9 +215,9 @@ const UPGRADE_ICONS = {
   manifest: iconWave,
   foiegras: iconDoc,
   duckchain: iconChain,
-  crumbfi: iconWifi,
+  crumbfi: iconCrumb,
   omnivore: iconUtensils,
-  lastcrumb: iconBagel,
+  lastcrumb: iconCrumb,
   selfgoverning: iconTemple,
   oceanswarm: iconWave,
 };

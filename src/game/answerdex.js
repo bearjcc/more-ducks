@@ -21,7 +21,7 @@ export function recordAnswerdex(meta, baseAnswer) {
  * @returns {number}
  */
 export function answerdexCount(meta) {
-  return meta.answerdexSeen.length;
+  return meta.answerdexSeen.filter((t) => isCollectibleAnswer(t)).length;
 }
 
 /**

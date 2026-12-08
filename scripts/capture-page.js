@@ -61,7 +61,7 @@ window.__mdCapture = {
     buyProducer(engine, "breeder", 1, meta);
     meta.era = 2;
     await this.quietMilestones();
-    meta.answerdexSeen = ["Quack?", "Quack quack", "Quack quack quack", "Quack!"];
+    meta.answerdexSeen = ["🦆🔥", "🦆👑", "🦆💦", "🦆🎓"];
     meta.dexUnlocked = ["mallard", "rubber", "decoy"];
     advanceGame(180);
     await this.chat("How many ducks?", "Enough.");

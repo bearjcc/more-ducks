@@ -3,7 +3,7 @@
 // Run: node scripts/quack.test.mjs
 
 import { BASIC_ANSWERS, TIERS, isCollectibleAnswer } from "../src/data/quacks.js";
-import { recordAnswerdex } from "../src/game/answerdex.js";
+import { answerdexCount, recordAnswerdex } from "../src/game/answerdex.js";
 import { defaultMeta } from "../src/game/meta.js";
 import { QUESTIONS, BASIC_QUESTIONS, META_QUESTIONS } from "../src/data/questions.js";
 import { pickAnswer, pickQuestion, askDuck, metaQuestionChance, resetQuackState, pickThought, thoughtFactChance, THOUGHT_FACT_CHANCE_MAX, FINAL_QUESTION, FINAL_ANSWER, META_GATE_DUCKS, META_FULL_DUCKS } from "../src/game/quack.js";
@@ -409,6 +409,8 @@ console.log("\n(r) Collectible answers");
   assert(!recordAnswerdex(meta, "quack"), "common answer not recorded");
   assert(recordAnswerdex(meta, "🦆🔥"), "profession emoji recorded");
   assert(meta.answerdexSeen.length === 1, "only one collectible stored");
+  meta.answerdexSeen.push("Quack?");
+  assert(answerdexCount(meta) === 1, "header count ignores non-collectible entries");
 }
 
 // ── Summary ─────────────────────────────────────────────────────────────────
