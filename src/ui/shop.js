@@ -5,6 +5,7 @@ import { bulkCost, maxAffordable } from "../game/economy.js";
 import { purchaseRevealed, flockProducersUnlocked } from "../game/unlocks.js";
 import { PRODUCERS } from "../data/producers.js";
 import { flashCard } from "./render.js";
+import { bindCardBuy } from "./cardList.js";
 import { cardCopyMarkup, producerEffectLine } from "../game/cardCopy.js";
 import { setCoinCost } from "./coinMark.js";
 /** @typedef {1 | 10 | 100 | "max"} BuyMode */
@@ -127,13 +128,9 @@ function createCard(def) {
     effectEl: li.querySelector(".card__effect"),
     btn,
   };
-  btn.addEventListener("click", (e) => {
-    e.stopPropagation();
+  bindCardBuy(li, btn, () => {
     tryBuyProducer(def, refs);
-  });
-  li.addEventListener("click", () => {
-    if (refs.btn.disabled) return;
-    tryBuyProducer(def, refs);
+    return false;
   });
   cards.set(def.id, refs);
   if (listEl) listEl.appendChild(li);

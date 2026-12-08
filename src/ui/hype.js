@@ -16,6 +16,7 @@ import { marketingLevel } from "../game/levels.js";
 import { flashCard } from "./render.js";
 import { cardCopyMarkup, hypeEffectLine } from "../game/cardCopy.js";
 import { setCoinCost } from "./coinMark.js";
+import { applyCardCost, bindCardBuy } from "./cardList.js";
 /**
  * @typedef {object} CardRefs
  * @property {HTMLElement} root
@@ -81,14 +82,7 @@ function createCard(def) {
     btn,
   };
 
-  btn.addEventListener("click", (e) => {
-    e.stopPropagation();
-    if (onBuy(def.id)) flashCard(refs.root);
-  });
-  li.addEventListener("click", () => {
-    if (refs.btn.disabled) return;
-    if (onBuy(def.id)) flashCard(refs.root);
-  });
+  bindCardBuy(li, btn, () => onBuy(def.id));
   cards.set(def.id, refs);
   if (listEl) listEl.appendChild(li);
   return refs;
@@ -130,17 +124,13 @@ export function updateHype(s) {
         : `+${formatNumber(nextGain, 0)}`;
     }
 
-    if (atCap) {
-      refs.cost.textContent = "Max";
-      refs.btn.disabled = true;
-      refs.root.classList.remove("is-affordable");
-      continue;
-    }
-
-    setCoinCost(refs.cost, formatNumber(nextCost, 0));
-    const affordable = s.coins >= nextCost;
-    refs.btn.disabled = !affordable;
-    refs.root.classList.toggle("is-affordable", affordable);
+    if (applyCardCost(refs, {
+      coins: s.coins,
+      nextCost,
+      atCap,
+      cappedLabel: "Max",
+      amountText: formatNumber(nextCost, 0),
+    })) continue;
     refs.btn.setAttribute("aria-label", `Launch ${def.name} for ${formatNumber(nextCost, 0)} coins`);
   }
 

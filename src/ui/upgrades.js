@@ -7,7 +7,7 @@ import { purchaseRevealed, upgradesTabUnlocked } from "../game/unlocks.js";
 import { upgradeLevel } from "../game/levels.js";
 import { flashCard } from "./render.js";
 import { cardCopyMarkup, upgradeEffectLine } from "../game/cardCopy.js";
-import { setCoinCost } from "./coinMark.js";
+import { applyCardCost, bindCardBuy } from "./cardList.js";
 /**
  * @typedef {object} UpgRefs
  * @property {HTMLElement} root
@@ -74,14 +74,7 @@ function createCard(def, container) {
     btn,
   };
 
-  btn.addEventListener("click", (e) => {
-    e.stopPropagation();
-    if (onBuy(def.id)) flashCard(refs.root);
-  });
-  li.addEventListener("click", () => {
-    if (refs.btn.disabled) return;
-    if (onBuy(def.id)) flashCard(refs.root);
-  });
+  bindCardBuy(li, btn, () => onBuy(def.id));
   cards.set(def.id, refs);
   if (container) container.appendChild(li);
   return refs;
@@ -128,17 +121,14 @@ export function updateUpgrades(s) {
       refs.count.hidden = true;
     }
 
-    if (atCap) {
-      refs.cost.textContent = def.purchaseMode === "once" ? "✓ Owned" : "Max";
-      refs.btn.disabled = true;
-      refs.root.classList.remove("is-affordable");
-      continue;
-    }
-
-    setCoinCost(refs.cost, formatNumber(nextCost, 0));
-    const affordable = s.coins >= nextCost;
-    refs.btn.disabled = !affordable;
-    refs.root.classList.toggle("is-affordable", affordable);
+    const cappedLabel = def.purchaseMode === "once" ? "Owned" : "Max";
+    if (applyCardCost(refs, {
+      coins: s.coins,
+      nextCost,
+      atCap,
+      cappedLabel,
+      amountText: formatNumber(nextCost, 0),
+    })) continue;
   }
 
   if (emptyEl) emptyEl.style.display = anyVisible ? "none" : "";
