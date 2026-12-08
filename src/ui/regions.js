@@ -6,6 +6,7 @@ import { totalRentPerDay, rentCoinsPerGameDayLabel } from "../game/regions.js";
 import { flashCard } from "./render.js";
 import { cardCopyMarkup, regionEffectLine } from "../game/cardCopy.js";
 import { coinCostHtml } from "./coinMark.js";
+import { iconForRegion } from "./icons.js";
 /** @type {HTMLElement|null} */ let listEl = null;
 /** @type {(id: string, action: string) => boolean} */ let onAction = () => false;
 
@@ -61,7 +62,7 @@ export function updateRegions(ctx) {
     }
 
     li.innerHTML =
-      `<span class="card__emoji" aria-hidden="true">${r.emoji}</span>` +
+      `<div class="card__icon" aria-hidden="true">${iconForRegion(r.id)}</div>` +
       `<div class="card__body">` +
         `<span class="card__title">${r.name}</span>` +
         `<div class="card__copy">${cardCopyMarkup(regionEffectLine(r, { rented, unlocked, flooded }), r.flavour)}</div>` +
@@ -77,7 +78,7 @@ export function updateRegions(ctx) {
       `</div>` +
       (action
         ? `<button class="card__buy" type="button" data-region="${r.id}" data-action="${action}">${actionLabel}</button>`
-        : `<span class="card__owned" aria-label="Active">✓</span>`);
+        : `<span class="card__owned">Active</span>`);
     const btn = li.querySelector(".card__buy");
     if (btn) {
       btn.addEventListener("click", () => {

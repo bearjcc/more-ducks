@@ -17,6 +17,7 @@ import { flashCard } from "./render.js";
 import { cardCopyMarkup, hypeEffectLine } from "../game/cardCopy.js";
 import { setCoinCost } from "./coinMark.js";
 import { applyCardCost, bindCardBuy } from "./cardList.js";
+import { iconForHype } from "./icons.js";
 /**
  * @typedef {object} CardRefs
  * @property {HTMLElement} root
@@ -56,7 +57,7 @@ function createCard(def) {
   const li = document.createElement("li");
   li.className = "card";
   li.innerHTML =
-    `<div class="card__icon" aria-hidden="true">${def.emoji}</div>` +
+    `<div class="card__icon" aria-hidden="true">${iconForHype(def.id)}</div>` +
     `<div class="card__body">` +
       `<div class="card__title" data-title>${def.name}</div>` +
       `<div class="card__copy">${cardCopyMarkup(hypeEffectLine(def), def.flavour)}</div>` +

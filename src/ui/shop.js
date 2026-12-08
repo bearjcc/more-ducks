@@ -8,6 +8,7 @@ import { flashCard } from "./render.js";
 import { bindCardBuy } from "./cardList.js";
 import { cardCopyMarkup, producerEffectLine } from "../game/cardCopy.js";
 import { setCoinCost } from "./coinMark.js";
+import { iconForProducer } from "./icons.js";
 /** @typedef {1 | 10 | 100 | "max"} BuyMode */
 
 /**
@@ -30,7 +31,6 @@ const buyCtx = new WeakMap();
 // aislop-ignore-next-line ai-slop/empty-function -- default no-op handler slot; replaced in initShop
 /** @type {(mode: import("../game/meta.js").Settings["buyMode"]) => void} */ let onBuyModeChange = () => {};
 /** @type {BuyMode} */ let buyMode = 1;
-/** @type {boolean} */ let firstHintShown = false;
 /** @type {import("../game/meta.js").Meta|null} */ let shopMeta = null;
 
 /**
@@ -42,8 +42,6 @@ function tryBuyProducer(def, refs) {
   const qty = resolveQty(ctx?.engine, def.id, ctx?.coins ?? 0);
   if (qty > 0 && onBuy(def.id, qty)) {
     flashCard(refs.root);
-    refs.root.classList.remove("is-first-hint");
-    firstHintShown = true;
     if (shopMeta) shopMeta.flags.firstAffordableHint = true;
   }
 }
@@ -111,7 +109,7 @@ function createCard(def) {
   const li = document.createElement("li");
   li.className = "card";
   li.innerHTML =
-    `<div class="card__icon" aria-hidden="true">${def.emoji}</div>` +
+    `<div class="card__icon" aria-hidden="true">${iconForProducer(def.id)}</div>` +
     `<div class="card__body">` +
       `<div class="card__title">${def.name} <span class="card__count" data-count>×0</span></div>` +
       `<div class="card__copy">${cardCopyMarkup(producerEffectLine(def), def.flavour)}</div>` +
@@ -144,7 +142,6 @@ function createCard(def) {
  */
 export function updateShop(s) {
   shopMeta = s.meta;
-  if (s.meta.flags.firstAffordableHint) firstHintShown = true;
   let anyVisible = false;
   for (const def of PRODUCERS) {
     const prod = s.engine.producer(def.id);
@@ -179,11 +176,6 @@ export function updateShop(s) {
     buyCtx.set(refs.btn, { engine: s.engine, coins: s.coins });
     refs.btn.setAttribute("aria-label", qty > 1 ? `Buy ${qty} ${def.name}` : `Buy ${def.name}`);
     refs.root.classList.toggle("is-affordable", affordable);
-    if (affordable && !firstHintShown && !s.meta.flags.firstAffordableHint) {
-      refs.root.classList.add("is-first-hint");
-    } else if (!affordable || s.meta.flags.firstAffordableHint) {
-      refs.root.classList.remove("is-first-hint");
-    }
   }
   if (emptyEl) emptyEl.style.display = anyVisible ? "none" : "";
 }

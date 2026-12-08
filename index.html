@@ -52,7 +52,7 @@
       <p id="feed-hint" class="feed-hint" hidden></p>
       <p class="chat-starter">Tap Auto or type a question.</p>
       <div class="chat-input">
-        <button id="duck-feed-btn" class="duck-feed-float" type="button" aria-label="Feed the duck" title="Feed the duck">🦆</button>
+        <button id="duck-feed-btn" class="duck-feed-float" type="button" aria-label="Feed the duck" title="Feed the duck"></button>
         <input id="question-input" class="chat-input__field" type="text" maxlength="500" placeholder="Message the duck…" autocomplete="off" />
         <button id="send-btn" class="chat-input__send" type="button">Send</button>
         <button id="auto-btn" class="chat-input__auto" type="button" title="Send a random question">Auto</button>
@@ -78,11 +78,11 @@
       <div class="tab-panels">
         <div class="tab-panel" data-panel="upgrades" role="tabpanel" hidden>
           <ul id="upgrade-list" class="card-list"></ul>
-          <p id="upgrades-empty" class="empty-hint">Hold Auto faster. Auto-feed when you're tired of tapping 🦆.</p>
+          <p id="upgrades-empty" class="empty-hint">Hold Auto faster. Auto-feed when you're tired of tapping.</p>
         </div>
         <div class="tab-panel" data-panel="flock" role="tabpanel" hidden>
           <div class="panel-toolbar">
-            <p class="panel-toolbar__rate"><span data-duck-rate>0</span> ducks/sec</p>
+            <p class="panel-toolbar__rate"><span class="rate-icon" aria-hidden="true"></span><span data-duck-rate>0</span> ducks/sec</p>
             <div id="buy-amount" class="buy-amount" role="group" aria-label="Purchase amount">
               <button class="buy-amount__btn is-active" type="button" data-buy-mode="1">×1</button>
               <button class="buy-amount__btn" type="button" data-buy-mode="10">×10</button>
@@ -119,24 +119,24 @@
                 </p>
               </div>
               <div class="dash-stat dash-stat--hype">
-                <span class="dash-stat__icon" aria-hidden="true">📣</span>
+                <span class="dash-stat__icon" aria-hidden="true"></span>
                 <span id="hype-count" class="dash-stat__value">0</span>
                 <span class="dash-stat__label">hype</span>
               </div>
               <div class="dash-stat dash-stat--feed" hidden>
-                <span class="dash-stat__icon" aria-hidden="true">🍞</span>
+                <span class="dash-stat__icon" aria-hidden="true"></span>
                 <span id="feed-opex" class="dash-stat__value">0</span>
                 <span class="dash-stat__label">feed/sec</span>
               </div>
             </div>
             <div class="dashboard__row dashboard__row--flock">
               <div class="dash-stat dash-stat--ducks">
-                <span class="dash-stat__icon" aria-hidden="true">🦆</span>
+                <span class="dash-stat__icon" aria-hidden="true"></span>
                 <span data-duck-total class="dash-stat__value">0</span>
                 <span class="dash-stat__label">ducks</span>
               </div>
               <div class="dash-stat dash-stat--dps">
-                <span class="dash-stat__icon" aria-hidden="true">📈</span>
+                <span class="dash-stat__icon" aria-hidden="true"></span>
                 <span data-duck-rate class="dash-stat__value">0</span>
                 <span class="dash-stat__label">ducks/sec</span>
               </div>
@@ -166,22 +166,22 @@
       <nav class="dock" aria-label="Main" hidden>
         <div class="tabs" role="tablist" aria-label="Panels">
           <button class="tab" data-tab="dashboard" role="tab" type="button" aria-selected="false" hidden>
-            <span class="tab__icon" aria-hidden="true">📈</span><span class="tab__label">Stats</span>
+            <span class="tab__icon" aria-hidden="true"></span><span class="tab__label">Stats</span>
           </button>
           <button class="tab" data-tab="flock" role="tab" type="button" aria-selected="false" hidden>
-            <span class="tab__icon" aria-hidden="true">🦆</span><span class="tab__label">Flock</span>
+            <span class="tab__icon" aria-hidden="true"></span><span class="tab__label">Flock</span>
           </button>
           <button class="tab" data-tab="upgrades" role="tab" type="button" aria-selected="false" hidden>
-            <span class="tab__icon" aria-hidden="true">📦</span><span class="tab__label">Upgrades</span>
+            <span class="tab__icon" aria-hidden="true"></span><span class="tab__label">Upgrades</span>
           </button>
           <button class="tab" data-tab="hype" role="tab" type="button" aria-selected="false" hidden>
-            <span class="tab__icon" aria-hidden="true">📣</span><span class="tab__label">Marketing</span>
+            <span class="tab__icon" aria-hidden="true"></span><span class="tab__label">Marketing</span>
           </button>
           <button class="tab" data-tab="regions" role="tab" type="button" aria-selected="false" hidden>
-            <span class="tab__icon" aria-hidden="true">🌏</span><span class="tab__label">Regions</span>
+            <span class="tab__icon" aria-hidden="true"></span><span class="tab__label">Regions</span>
           </button>
           <button class="tab" data-tab="collections" role="tab" type="button" aria-selected="false" hidden>
-            <span class="tab__icon" aria-hidden="true">📚</span><span class="tab__label">Collections</span>
+            <span class="tab__icon" aria-hidden="true"></span><span class="tab__label">Collections</span>
           </button>
         </div>
       </nav>

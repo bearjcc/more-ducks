@@ -8,6 +8,7 @@ import { upgradeLevel } from "../game/levels.js";
 import { flashCard } from "./render.js";
 import { cardCopyMarkup, upgradeEffectLine } from "../game/cardCopy.js";
 import { applyCardCost, bindCardBuy } from "./cardList.js";
+import { iconForUpgrade } from "./icons.js";
 /**
  * @typedef {object} UpgRefs
  * @property {HTMLElement} root
@@ -48,7 +49,7 @@ function createCard(def, container) {
   const li = document.createElement("li");
   li.className = "card";
   li.innerHTML =
-    `<div class="card__icon" aria-hidden="true">${def.emoji}</div>` +
+    `<div class="card__icon" aria-hidden="true">${iconForUpgrade(def.id)}</div>` +
     `<div class="card__body">` +
       `<div class="card__title" data-title>${def.name}</div>` +
       `<div class="card__copy" data-copy>${cardCopyMarkup(upgradeEffectLine(def, 0), def.flavour)}</div>` +

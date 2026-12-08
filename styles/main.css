@@ -606,7 +606,6 @@ html.theme-instant { --theme-duration: 0s; }
   font-size: 0.78rem;
   font-variant-numeric: tabular-nums;
 }
-.stage__rate--ducks::before { content: "🦆 "; opacity: 0.7; }
 
 .stage__hint {
   color: var(--muted);
@@ -773,7 +772,20 @@ body[data-started] .stage__hint { display: none; }
   grid-column: 2;
   grid-row: 2;
 }
-.dash-stat__icon { font-size: 0.85rem; line-height: 1; }
+.dash-stat__icon {
+  font-size: 0.85rem;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.dash-stat__icon .gw-icon,
+.tab__icon .gw-icon,
+.rate-icon .gw-icon,
+.duck-feed-float .gw-icon {
+  width: 1.15em;
+  height: 1.15em;
+}
 .dash-stat__value {
   font-family: var(--font-display);
   font-weight: 700;
@@ -1190,26 +1202,6 @@ body[data-panel-open] .tab-panels {
   margin: 0;
   padding: 5px 0;
 }
-.card.is-first-hint {
-  position: relative;
-  background: var(--accent-a10);
-  border-radius: 0;
-  margin: 0;
-  padding: 16px 0 7px;
-}
-.card.is-first-hint::after {
-  content: "Tap to buy";
-  position: absolute;
-  right: 10px;
-  top: 4px;
-  font-size: 0.62rem;
-  font-weight: 700;
-  padding: 2px 8px;
-  border-radius: 999px;
-  background: var(--accent);
-  color: var(--accent-ink);
-  pointer-events: none;
-}
 .card.is-purchased {
   animation: purchase-flash 0.45s var(--ease-out-expo);
 }
@@ -1236,11 +1228,17 @@ body[data-panel-open] .tab-panels {
   font-size: 1.65rem;
   line-height: 1;
   flex: none;
-  width: auto;
-  height: auto;
-  display: block;
+  width: 1.65rem;
+  height: 1.65rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   border-radius: 0;
   background: none;
+}
+.card__icon .gw-icon {
+  width: 1.35em;
+  height: 1.35em;
 }
 .card__body { flex: 1; min-width: 0; }
 .card__title { font-weight: 700; display: flex; align-items: baseline; gap: 6px; font-size: 0.9rem; }
@@ -1312,10 +1310,10 @@ body[data-panel-open] .tab-panels {
 .card__owned {
   flex: none;
   min-width: 36px;
-  font-size: 1.1rem;
-  font-weight: 700;
-  color: var(--good);
-  text-align: center;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--muted);
+  text-align: right;
 }
 
 .card__buy {
@@ -2666,6 +2664,9 @@ body[data-act-tier="empire"] .chat-thread {
 }
 .panel-toolbar__rate {
   flex: none;
+  display: flex;
+  align-items: center;
+  gap: 4px;
   margin: 0;
   font-family: var(--font-display);
   font-size: 0.75rem;
@@ -2674,7 +2675,6 @@ body[data-act-tier="empire"] .chat-thread {
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
-.panel-toolbar__rate::before { content: "🦆 "; opacity: 0.7; }
 .panel-toolbar .buy-amount { margin-bottom: 0; }
 
 
