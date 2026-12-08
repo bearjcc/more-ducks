@@ -433,18 +433,36 @@ html.theme-instant { --theme-duration: 0s; }
   min-width: 22px;
   min-height: 22px;
 }
-.hud__gear .gw-icon,
-.time-toggle .gw-icon,
-.counter--ducks .counter__icon .gw-icon {
+.hud__gear .gw-sticker,
+.time-toggle .gw-sticker,
+.counter--ducks .counter__icon .gw-sticker,
+.duck-feed-float .gw-sticker {
   display: block;
-  width: 1.35em;
-  height: 1.35em;
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+}
+@media (min-width: 900px) {
+  .hud__gear .gw-sticker,
+  .time-toggle .gw-sticker,
+  .counter--ducks .counter__icon .gw-sticker,
+  .duck-feed-float .gw-sticker {
+    width: 24px;
+    height: 24px;
+  }
+}
+.hud__gear .gw-icon--stroke,
+.time-toggle .gw-icon--stroke,
+.gamewin .gw-icon--stroke {
+  display: block;
+  width: 20px;
+  height: 20px;
   color: var(--ink);
 }
-[data-time="night"] .hud__gear .gw-icon,
-[data-time="night"] .time-toggle .gw-icon,
-[data-time="night"] .counter--ducks .counter__icon .gw-icon {
-  color: var(--counter-duck-ink);
+[data-time="night"] .gw-sticker {
+  filter:
+    drop-shadow(0 0 0.55px var(--highlight))
+    drop-shadow(0 0 1.25px color-mix(in oklch, var(--highlight) 65%, white));
 }
 .coin-cost {
   display: inline-flex;
@@ -779,12 +797,22 @@ body[data-started] .stage__hint { display: none; }
   align-items: center;
   justify-content: center;
 }
-.dash-stat__icon .gw-icon,
-.tab__icon .gw-icon,
-.rate-icon .gw-icon,
-.duck-feed-float .gw-icon {
-  width: 1.15em;
-  height: 1.15em;
+.dash-stat__icon .gw-sticker,
+.tab__icon .gw-sticker,
+.rate-icon .gw-sticker {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+}
+.tab__icon .gw-sticker,
+.panels .dock .tab__icon .gw-sticker {
+  width: 24px;
+  height: 24px;
+}
+.dash-stat__icon .gw-icon--stroke,
+.gamewin__icon .gw-icon--stroke {
+  width: 22px;
+  height: 22px;
 }
 .dash-stat__value {
   font-family: var(--font-display);
@@ -1224,20 +1252,21 @@ body[data-panel-open] .tab-panels {
 }
 
 .card__icon {
-  font-size: 1.65rem;
-  line-height: 1;
   flex: none;
-  width: 1.65rem;
-  height: 1.65rem;
+  width: 2.25rem;
+  height: 2.25rem;
   display: flex;
   align-items: center;
   justify-content: center;
   border-radius: 0;
   background: none;
 }
-.card__icon .gw-icon {
-  width: 1.35em;
-  height: 1.35em;
+.card__icon .gw-sticker {
+  width: 100%;
+  height: 100%;
+  max-width: 40px;
+  max-height: 40px;
+  object-fit: contain;
 }
 .card__body { flex: 1; min-width: 0; }
 .card__title { font-weight: 700; display: flex; align-items: baseline; gap: 6px; font-size: 0.9rem; }
@@ -1836,6 +1865,7 @@ body[data-panel-open] .tab-panels {
 .gamewin__foot-build { display: none; }
 
 .gw-icon { display: block; width: 24px; height: 24px; }
+.gw-sticker { display: block; object-fit: contain; pointer-events: none; }
 .gw-icon--badge {
   position: absolute;
   right: -8px;
@@ -3394,9 +3424,9 @@ body.force-reduce-motion .stage__hint { animation: none !important; }
     justify-content: center;
     line-height: 0;
   }
-  .panels .dock .tab__icon .gw-icon {
-    width: 1.2em;
-    height: 1.2em;
+  .panels .dock .tab__icon .gw-sticker {
+    width: 24px;
+    height: 24px;
   }
   .panels .dock .tab__label {
     display: block;

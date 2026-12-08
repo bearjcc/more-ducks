@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Briefcase">
+  <defs>
+    <path id="briefcase-handle" d="M23 17 V10 H41 V17"/>
+    <rect id="briefcase-case" x="6" y="17" width="52" height="38" rx="6"/>
+  </defs>
+  <g id="briefcase-layer1">
+    <g class="outline" fill="#294039" stroke="#294039" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
+      <use href="#briefcase-handle" fill="none" stroke-width="13"/>
+    </g>
+    <use id="briefcase-handle-fill" href="#briefcase-handle" fill="none" stroke="#c96f00" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g id="briefcase-layer2">
+    <g class="outline" fill="#294039" stroke="#294039" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
+      <use href="#briefcase-case"/>
+    </g>
+    <use id="briefcase-case-fill" href="#briefcase-case" fill="#c96f00"/>
+    <path d="M7 31 H57" fill="none" stroke="#294039" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect id="briefcase-clasp" x="27" y="26" width="10" height="10" rx="2" fill="#ffe231" stroke="#294039" stroke-width="3.5" stroke-linejoin="round"/>
+    <path class="shine" d="M12 23 H22" fill="none" stroke="#ffb24e" stroke-width="3" stroke-linecap="round"/>
+  </g>
+</svg>

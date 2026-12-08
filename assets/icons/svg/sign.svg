@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Billboard">
+  <defs>
+    <path id="sign-legL" d="M18 36 V60"/>
+    <path id="sign-legR" d="M46 36 V60"/>
+    <rect id="sign-frame" x="4" y="6" width="56" height="32" rx="3"/>
+  </defs>
+  <g id="sign-layer1">
+    <g class="outline" fill="#294039" stroke="#294039" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
+      <use href="#sign-legL" fill="none" stroke-width="13"/>
+      <use href="#sign-legR" fill="none" stroke-width="13"/>
+    </g>
+    <use id="sign-legL-fill" href="#sign-legL" fill="none" stroke="#85b1a2" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <use id="sign-legR-fill" href="#sign-legR" fill="none" stroke="#85b1a2" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g id="sign-layer2">
+    <g class="outline" fill="#294039" stroke="#294039" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
+      <use href="#sign-frame"/>
+    </g>
+    <use id="sign-frame-fill" href="#sign-frame" fill="#ff9b1b"/>
+    <rect id="sign-panel" x="10" y="12" width="44" height="20" rx="2" fill="#bfe7ff" stroke="#294039" stroke-width="3.5" stroke-linejoin="round"/>
+    <circle id="sign-sun" cx="22" cy="22" r="5" fill="#ffe231" stroke="#294039" stroke-width="3.5" stroke-linejoin="round"/>
+    <path d="M32 19 H47 M32 26 H43" fill="none" stroke="#294039" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

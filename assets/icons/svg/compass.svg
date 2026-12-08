@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Compass">
+  <defs>
+    <circle id="compass-rim" cx="32" cy="32" r="26"/>
+  </defs>
+  <g id="compass-layer1">
+    <g class="outline" fill="#294039" stroke="#294039" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
+      <use href="#compass-rim"/>
+    </g>
+    <use id="compass-rim-fill" href="#compass-rim" fill="#ffc72c"/>
+    <circle id="compass-face" cx="32" cy="32" r="18" fill="#fffbe5" stroke="#294039" stroke-width="3.5" stroke-linejoin="round"/>
+    <path id="compass-north" d="M46 18 L36 36 L28 28 Z" fill="#ff5a4e" stroke="#294039" stroke-width="3.5" stroke-linejoin="round"/>
+    <path id="compass-south" d="M18 46 L28 28 L36 36 Z" fill="#c3d9d1" stroke="#294039" stroke-width="3.5" stroke-linejoin="round"/>
+    <circle id="compass-pin" cx="32" cy="32" r="2.5" fill="#294039"/>
+    <path class="shine" d="M12 26 A21 21 0 0 1 20 14" fill="none" stroke="#fff4b1" stroke-width="3" stroke-linecap="round"/>
+  </g>
+</svg>

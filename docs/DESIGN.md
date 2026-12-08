@@ -17,10 +17,23 @@ Visual rules for the live HUD, dock, and management panels. Tokens live in `styl
 
 ## Icons
 
-One stroke SVG set in `src/ui/icons.js` (`gw-icon`, 24×24, `currentColor`). No emoji in tabs, card headers, dashboard stat glyphs, or feed button.
+One filled sticker set: `assets/icons/svg/` (chunky shapes, `#294039` outline stroke, flat fills). `src/ui/icons.js` maps game ids via `assets/icons/map.json` and renders `<img class="gw-sticker">` so colours stay faithful (no `currentColor` tints). Modal chrome (close, audio tiles) keeps thin stroke glyphs (`gw-icon--stroke`).
 
-- Coin spends: `coinMark.js` (brand coin image + accessible labels).
-- App / PWA / favicon: `assets/favicon.svg` and prepared PNGs; duck profile matches `iconDuck()`.
+Outline weight is baked per asset at the 64×64 artboard (outline class ~8 units ≈ 12.5% of the frame). Scale in CSS only; do not restroke in the browser.
+
+| Surface | Width |
+|--------|--------|
+| HUD (phone) | 20px |
+| HUD (≥900px) | 24px |
+| Dock tabs | 24px |
+| Shop cards | 36px (max 40px) |
+
+Night: one theme rule on `.gw-sticker` adds a thin light halo (`drop-shadow` from `--highlight`) so `#294039` rims stay visible on navy panels.
+
+No emoji in tabs, card headers, dashboard stat glyphs, or feed button.
+
+- Coin spends: `coinMark.js` (unchanged brand coin image + labels).
+- App / PWA: `assets/favicon.svg` and prepared PNGs (same duck family as `duck.svg` sticker).
 
 ## Radius and surfaces
 

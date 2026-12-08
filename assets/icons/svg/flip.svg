@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Sign flipper">
+  <defs>
+    <path id="flip-pole" d="M27 34 V60"/>
+    <path id="flip-sign" d="M5 12 H42 V4 L60 21 L42 38 V30 H5 Z"/>
+  </defs>
+  <g id="flip-layer1">
+    <g class="outline" fill="#294039" stroke="#294039" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
+      <use href="#flip-pole" fill="none" stroke-width="13"/>
+    </g>
+    <use id="flip-pole-fill" href="#flip-pole" fill="none" stroke="#c96f00" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g id="flip-layer2">
+    <g class="outline" fill="#294039" stroke="#294039" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
+      <use href="#flip-sign"/>
+    </g>
+    <use id="flip-sign-fill" href="#flip-sign" fill="#ffe231"/>
+    <path d="M12 21 H38" fill="none" stroke="#ff9b1b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path class="shine" d="M9 16 H24" fill="none" stroke="#fff4b1" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+</svg>

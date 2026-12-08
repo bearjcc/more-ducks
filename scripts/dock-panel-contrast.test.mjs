@@ -152,7 +152,7 @@ try {
       const sample = await page.evaluate((t) => {
         const el = document.querySelector(`.panels .dock .tab[data-tab="${t}"]`);
         const label = el?.querySelector(".tab__label");
-        const icon = el?.querySelector(".tab__icon .gw-icon");
+        const icon = el?.querySelector(".tab__icon .gw-sticker");
         const band = document.querySelector(".panels .dock .tabs");
         if (!el || !label || !band) return { error: "missing tab" };
         const tabBg = getComputedStyle(el).backgroundColor;
@@ -175,7 +175,7 @@ try {
         continue;
       }
       if (!sample.hasIcon) {
-        console.error(`  ✗ ${mode} ${tab}: missing stroke tab icon`);
+        console.error(`  ✗ ${mode} ${tab}: missing sticker tab icon`);
         failed++;
         continue;
       }

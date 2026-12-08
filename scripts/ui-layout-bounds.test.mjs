@@ -8,7 +8,7 @@ import { chromium } from "playwright";
 import { fileURLToPath } from "node:url";
 
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
-const PORT = 8765;
+const PORT = 8804;
 const captureHelper = readFileSync(new URL("capture-page.js", import.meta.url), "utf8");
 
 /** @param {DOMRect} a @param {{top:number,bottom:number,left:number,right:number}} b */

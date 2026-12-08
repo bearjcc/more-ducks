@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Night">
+  <defs>
+    <path id="moon-crescent" d="M29.14 10.00 A24 24 0 1 0 52.35 39.54 A19 19 0 0 1 29.14 10.00 Z"/>
+  </defs>
+  <g id="moon-layer1">
+    <g class="outline" fill="#294039" stroke="#294039" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
+      <use href="#moon-crescent"/>
+    </g>
+    <use id="moon-crescent-fill" href="#moon-crescent" fill="#fff4b1"/>
+    <circle id="moon-crater1" cx="17" cy="38" r="4" fill="#ffe964"/>
+    <circle id="moon-crater2" cx="27" cy="49" r="3" fill="#ffe964"/>
+    <path class="shine" d="M12 30 A18 18 0 0 1 17 19" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+  </g>
+</svg>

@@ -47,6 +47,10 @@ async function assertShotContent(page, spec) {
     const ov = document.querySelector(".settings-overlay");
     const settingsOpen = ov instanceof HTMLElement && !ov.hidden;
     let emojiInCardIcons = false;
+    let stickerCards = 0;
+    for (const icon of document.querySelectorAll(".tab-panel.is-active .card__icon .gw-sticker")) {
+      if (icon instanceof HTMLImageElement) stickerCards++;
+    }
     for (const icon of document.querySelectorAll(".tab-panel.is-active .card__icon")) {
       const t = icon.textContent?.trim() ?? "";
       if (t && /\p{Extended_Pictographic}/u.test(t)) emojiInCardIcons = true;
@@ -60,12 +64,27 @@ async function assertShotContent(page, spec) {
       dexCells,
       settingsOpen,
       emojiInCardIcons,
+      stickerCards,
       panelH: document.querySelector(".tab-panels")?.getBoundingClientRect().height ?? 0,
     };
   }, spec);
 
   if (spec.expectSettings) {
     assert(r.settingsOpen, "settings gamewin is open");
+    return;
+  }
+  if (spec.expectHud) {
+    const ok = await page.evaluate(() => {
+      const gear = document.querySelector("#settings-gear .gw-sticker");
+      const duck = document.querySelector(".counter--ducks .gw-sticker");
+      const moon = document.querySelector("#time-toggle .gw-sticker");
+      return (
+        gear instanceof HTMLImageElement &&
+        duck instanceof HTMLImageElement &&
+        moon instanceof HTMLImageElement
+      );
+    });
+    assert(ok, "HUD sticker icons (gear, duck, time)");
     return;
   }
   if (spec.expectPanel) {
@@ -80,7 +99,10 @@ async function assertShotContent(page, spec) {
   if (minCards > 0) assert(r.visibleCards >= minCards, `≥${minCards} .card visible (got ${r.visibleCards})`);
   const minDex = spec.minDexCells ?? 0;
   if (minDex > 0) assert(r.dexCells >= minDex, `≥${minDex} dex cells (got ${r.dexCells})`);
-  if (minCards > 0) assert(!r.emojiInCardIcons, "upgrade/card icons are SVG not emoji");
+  if (minCards > 0) {
+    assert(!r.emojiInCardIcons, "upgrade/card icons are stickers not emoji");
+    assert(r.stickerCards >= minCards, `≥${minCards} sticker card icons (got ${r.stickerCards})`);
+  }
 }
 
 /** @param {import("playwright").Page} page @param {string} tab @param {"split"|"manage"} mode */
@@ -123,8 +145,12 @@ const plan = [
   { key: "upgrades-split", w: 390, h: 844, run: (p) => openPanelShot(p, "upgrades", "split"), assert: { expectPanel: "upgrades", minCards: 1 } },
   { key: "upgrades-manage", w: 390, h: 844, run: (p) => openPanelShot(p, "upgrades", "manage"), assert: { expectPanel: "upgrades", minCards: 1 } },
   { key: "collections", w: 390, h: 844, run: (p) => openPanelShot(p, "collections", "split"), assert: { expectPanel: "collections", minDexCells: 1 } },
-  { key: "settings", w: 390, h: 844, run: openSettingsShot, assert: { expectSettings: true } },
-  { key: "settings", w: 1440, h: 900, run: openSettingsShot, assert: { expectSettings: true } },
+  { key: "hud", w: 390, h: 844, run: async (p) => {
+    await p.evaluate(async () => {
+      const { closeTab } = await import("/src/ui/render.js");
+      closeTab();
+    });
+  }, assert: { expectHud: true } },
 ];
 
 const server = spawn("python3", ["-m", "http.server", String(PORT)], { cwd: ROOT, stdio: "ignore" });
@@ -160,7 +186,12 @@ try {
       }
       const name = `ui-craft-${item.key}-${item.w}-${theme}.png`;
       for (const out of OUTS) {
-        await page.screenshot({ path: `${out}/${name}`, scale: "css" });
+        if (item.key === "hud") {
+          const hud = page.locator("header.hud");
+          await hud.screenshot({ path: `${out}/${name}`, scale: "css" });
+        } else {
+          await page.screenshot({ path: `${out}/${name}`, scale: "css" });
+        }
       }
       console.log("wrote", name);
       await page.close();

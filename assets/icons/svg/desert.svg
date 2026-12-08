@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Desert dunes">
+  <defs>
+    <circle id="desert-sun" cx="46" cy="17" r="10"/>
+    <path id="desert-dune-back" d="M4 44 C14 30 26 28 38 40 C46 34 54 34 60 38 V58 H4 Z"/>
+    <path id="desert-dune-front" d="M4 50 C18 42 34 44 60 54 V58 H4 Z"/>
+  </defs>
+  <g id="desert-layer1">
+    <g class="outline" fill="#294039" stroke="#294039" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
+      <use href="#desert-sun"/>
+    </g>
+    <use id="desert-sun-fill" href="#desert-sun" fill="#ffe231"/>
+  </g>
+  <g id="desert-layer2">
+    <g class="outline" fill="#294039" stroke="#294039" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
+      <use href="#desert-dune-back"/>
+    </g>
+    <use id="desert-dune-back-fill" href="#desert-dune-back" fill="#ffb24e"/>
+  </g>
+  <g id="desert-layer3">
+    <g class="outline" fill="#294039" stroke="#294039" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
+      <use href="#desert-dune-front"/>
+    </g>
+    <use id="desert-dune-front-fill" href="#desert-dune-front" fill="#ffd39a"/>
+    <path class="shine" d="M12 38 C16 34 20 33 24 33" fill="none" stroke="#ffe3be" stroke-width="3" stroke-linecap="round"/>
+  </g>
+</svg>

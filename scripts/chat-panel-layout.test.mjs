@@ -9,8 +9,8 @@ import { chromium } from "playwright";
 import { fileURLToPath } from "node:url";
 
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
-const BASE = "http://127.0.0.1:8765/?v=ui25";
-const PORT = 8765;
+const PORT = 8805;
+const BASE = `http://127.0.0.1:${PORT}/?v=ui25`;
 
 /** @param {import('playwright').Page} page */
 async function assertNoChatOverlap(page, label) {
@@ -85,8 +85,11 @@ try {
   await page.waitForFunction(() => window.__mdCapture && window.MoreDucks?.engine, null, {
     timeout: 15000,
   });
-  await page.evaluate(() => window.__mdCapture.playRegionsOceanSpace());
-  await openTab(page, "regions");
+  await page.evaluate(async () => {
+    document.body.dataset.started = "1";
+    await window.__mdCapture.playMidGame();
+  });
+  await openTab(page, "upgrades");
 
   const scrollChecks = [0, 99999];
   for (const top of scrollChecks) {
@@ -95,7 +98,7 @@ try {
       if (el) el.scrollTop = t;
     }, top);
     await page.waitForTimeout(120);
-    await assertNoChatOverlap(page, `regions scrollTop=${top}`);
+    await assertNoChatOverlap(page, `upgrades scrollTop=${top}`);
   }
 
   for (const tab of ["dashboard", "flock", "hype", "upgrades", "collections"]) {

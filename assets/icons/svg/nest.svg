@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Nest with egg">
+  <defs>
+    <ellipse id="nest-egg" cx="32" cy="26" rx="12" ry="16"/>
+    <path id="nest-bowl" d="M5 33 C20 37 44 37 59 33 C58 48 48 57 32 57 C16 57 6 48 5 33 Z"/>
+  </defs>
+  <g id="nest-layer1">
+    <g class="outline" fill="#294039" stroke="#294039" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
+      <use href="#nest-egg"/>
+    </g>
+    <use id="nest-egg-fill" href="#nest-egg" fill="#fffbe5"/>
+    <circle id="nest-speck1" cx="27" cy="20" r="2" fill="#72caff"/>
+    <circle id="nest-speck2" cx="37" cy="27" r="1.8" fill="#72caff"/>
+    <path class="shine" d="M24 24 A9 12 0 0 1 28 15" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <g id="nest-layer2">
+    <g class="outline" fill="#294039" stroke="#294039" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
+      <use href="#nest-bowl"/>
+    </g>
+    <use id="nest-bowl-fill" href="#nest-bowl" fill="#ffb24e"/>
+    <path d="M8 39 C22 44 42 44 56 39" fill="none" stroke="#c96f00" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M12 46 C24 51 40 51 52 46" fill="none" stroke="#c96f00" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M17 36 L28 52 M47 36 L36 52" fill="none" stroke="#c96f00" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path class="shine" d="M10 36 C20 39 30 40 40 40" fill="none" stroke="#ffe3be" stroke-width="3" stroke-linecap="round"/>
+  </g>
+</svg>

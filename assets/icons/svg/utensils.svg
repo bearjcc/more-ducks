@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Fork and knife">
+  <defs>
+    <path id="utensils-forkhandle" d="M21 30 V57"/>
+    <path id="utensils-forkhead" d="M13 6 V22 Q13 30 21 30 Q29 30 29 22 V6 Z"/>
+    <path id="utensils-knifehandle" d="M44 34 V57"/>
+    <path id="utensils-blade" d="M40 36 V8 Q52 10 51 36 Z"/>
+  </defs>
+  <g id="utensils-layer1">
+    <g class="outline" fill="#294039" stroke="#294039" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
+      <use href="#utensils-forkhandle" fill="none" stroke-width="14"/>
+      <use href="#utensils-forkhead"/>
+      <use href="#utensils-knifehandle" fill="none" stroke-width="14"/>
+      <use href="#utensils-blade"/>
+    </g>
+    <use id="utensils-forkhandle-fill" href="#utensils-forkhandle" fill="none" stroke="#c3d9d1" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <use id="utensils-forkhead-fill" href="#utensils-forkhead" fill="#c3d9d1"/>
+    <use id="utensils-knifehandle-fill" href="#utensils-knifehandle" fill="none" stroke="#c3d9d1" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <use id="utensils-blade-fill" href="#utensils-blade" fill="#c3d9d1"/>
+  </g>
+  <g id="utensils-layer2">
+    <path d="M18.3 7 V19 M23.7 7 V19" fill="none" stroke="#294039" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <path class="shine" d="M44 13 V30" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+</svg>

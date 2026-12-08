@@ -1,0 +1,174 @@
+{
+ "gear": {
+  "label": "Settings",
+  "group": "hud"
+ },
+ "duck": {
+  "label": "Ducks",
+  "group": "hud"
+ },
+ "sun": {
+  "label": "Day",
+  "group": "hud"
+ },
+ "moon": {
+  "label": "Night",
+  "group": "hud"
+ },
+ "chart": {
+  "label": "Stats",
+  "group": "tab"
+ },
+ "flock": {
+  "label": "Flock",
+  "group": "tab"
+ },
+ "upgrade": {
+  "label": "Upgrades",
+  "group": "tab"
+ },
+ "megaphone": {
+  "label": "Marketing",
+  "group": "tab"
+ },
+ "globe": {
+  "label": "Regions",
+  "group": "tab"
+ },
+ "book": {
+  "label": "Collections",
+  "group": "tab"
+ },
+ "duckling": {
+  "label": "Duckling",
+  "group": "card"
+ },
+ "nest": {
+  "label": "Nest with egg",
+  "group": "card"
+ },
+ "heart": {
+  "label": "Breeder pair",
+  "group": "card"
+ },
+ "bucket": {
+  "label": "Pond farm",
+  "group": "card"
+ },
+ "factory": {
+  "label": "Hatchery",
+  "group": "card"
+ },
+ "satellite": {
+  "label": "Data pond",
+  "group": "card"
+ },
+ "infinity": {
+  "label": "Recursive",
+  "group": "card"
+ },
+ "spiral": {
+  "label": "Singularity",
+  "group": "card"
+ },
+ "hand": {
+  "label": "Steady Beak",
+  "group": "card"
+ },
+ "bolt": {
+  "label": "Quick Quack",
+  "group": "card"
+ },
+ "crumb": {
+  "label": "Bread slice",
+  "group": "card"
+ },
+ "scale": {
+  "label": "Scales",
+  "group": "card"
+ },
+ "unlock": {
+  "label": "Open padlock",
+  "group": "card"
+ },
+ "flask": {
+  "label": "Flask",
+  "group": "card"
+ },
+ "compass": {
+  "label": "Compass",
+  "group": "card"
+ },
+ "trend-up": {
+  "label": "Trend up",
+  "group": "card"
+ },
+ "wave": {
+  "label": "Wave",
+  "group": "card"
+ },
+ "doc": {
+  "label": "Document",
+  "group": "card"
+ },
+ "chain": {
+  "label": "Chain",
+  "group": "card"
+ },
+ "utensils": {
+  "label": "Fork and knife",
+  "group": "card"
+ },
+ "temple": {
+  "label": "Temple",
+  "group": "card"
+ },
+ "briefcase": {
+  "label": "Briefcase",
+  "group": "card"
+ },
+ "flip": {
+  "label": "Sign flipper",
+  "group": "card"
+ },
+ "sign": {
+  "label": "Billboard",
+  "group": "card"
+ },
+ "phone": {
+  "label": "Phone",
+  "group": "card"
+ },
+ "mic": {
+  "label": "Microphone",
+  "group": "card"
+ },
+ "tv": {
+  "label": "TV",
+  "group": "card"
+ },
+ "flame": {
+  "label": "Flame",
+  "group": "card"
+ },
+ "home": {
+  "label": "House",
+  "group": "card"
+ },
+ "leaf": {
+  "label": "Leaf",
+  "group": "card"
+ },
+ "bamboo": {
+  "label": "Bamboo",
+  "group": "card"
+ },
+ "desert": {
+  "label": "Desert dunes",
+  "group": "card"
+ },
+ "rocket": {
+  "label": "Rocket",
+  "group": "card"
+ }
+}

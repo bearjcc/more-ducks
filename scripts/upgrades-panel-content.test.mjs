@@ -13,9 +13,6 @@ const captureHelper = readFileSync(new URL("capture-page.js", import.meta.url), 
 async function assertUpgradeCards(page, w, h) {
   await page.setViewportSize({ width: w, height: h });
   await page.evaluate(async () => {
-    await window.__mdCapture.playMidGame();
-  });
-  await page.evaluate(async () => {
     const { openPanel } = await import("/src/ui/render.js");
     openPanel("upgrades", "split");
     window.MoreDucks.advanceGame(0.1);
@@ -43,7 +40,7 @@ async function assertUpgradeCards(page, w, h) {
     for (const c of cards) {
       if (c instanceof HTMLElement && c.style.display !== "none") {
         visible++;
-        if (c.querySelector(".card__icon .gw-icon")) hasSvgIcon = true;
+        if (c.querySelector(".card__icon .gw-sticker")) hasSvgIcon = true;
       }
     }
     return {
@@ -57,7 +54,7 @@ async function assertUpgradeCards(page, w, h) {
   if (snap.visible < 1) throw new Error(`${w}x${h}: no upgrade cards visible`);
   if (snap.panelH < 40) throw new Error(`${w}x${h}: tab-panels height ${snap.panelH}`);
   if (snap.panel !== "upgrades") throw new Error(`${w}x${h}: panel open is ${snap.panel}`);
-  if (!snap.hasSvgIcon) throw new Error(`${w}x${h}: upgrade cards missing stroke icons`);
+  if (!snap.hasSvgIcon) throw new Error(`${w}x${h}: upgrade cards missing sticker icons`);
   console.log(`  ✓ ${w}x${h}: ${snap.visible} upgrade cards, panel height ${Math.round(snap.panelH)}`);
 }
 
@@ -77,8 +74,9 @@ try {
   });
   const intro = page.locator(".modal-overlay:not([hidden]) .modal__btn");
   if (await intro.count()) await intro.click();
-  await page.evaluate(() => {
+  await page.evaluate(async () => {
     document.body.dataset.started = "1";
+    await window.__mdCapture.playMidGame();
   });
   for (const [w, h] of /** @type {const} */ ([[390, 844], [1440, 900]])) {
     try {

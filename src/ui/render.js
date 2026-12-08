@@ -24,7 +24,7 @@ import { announceToast } from "./toast.js";
 import { sfxTab, sfxViewMode } from "../game/sfx.js";
 import { COIN_TOKEN_SRC, coinCostHtml } from "./coinMark.js";
 import {
-  iconBread,
+  iconCrumb,
   iconDuck,
   iconGear,
   iconForTab,
@@ -385,7 +385,7 @@ function initHudChrome() {
     const iconEl = stat.querySelector(".dash-stat__icon");
     if (!iconEl) return;
     if (stat.classList.contains("dash-stat--hype")) iconEl.innerHTML = iconMegaphone();
-    else if (stat.classList.contains("dash-stat--feed")) iconEl.innerHTML = iconBread();
+    else if (stat.classList.contains("dash-stat--feed")) iconEl.innerHTML = iconCrumb();
     else if (stat.classList.contains("dash-stat--ducks")) iconEl.innerHTML = iconDuck();
     else if (stat.classList.contains("dash-stat--dps")) iconEl.innerHTML = iconTrendUp();
   });

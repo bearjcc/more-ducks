@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Leaf">
+  <defs>
+    <path id="leaf-stem" d="M10 55 L5 60"/>
+    <path id="leaf-blade" d="M10 55 C6 30 22 8 56 7 C58 38 38 58 10 55 Z"/>
+  </defs>
+  <g id="leaf-layer1">
+    <g class="outline" fill="#294039" stroke="#294039" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
+      <use href="#leaf-stem" fill="none" stroke-width="11.5"/>
+      <use href="#leaf-blade"/>
+    </g>
+    <use id="leaf-stem-fill" href="#leaf-stem" fill="none" stroke="#3da845" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <use id="leaf-blade-fill" href="#leaf-blade" fill="#57c25f"/>
+    <path d="M11 54 C22 42 32 30 46 18" fill="none" stroke="#c7ebca" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M24 41 L23 30 M33 31 L44 31" fill="none" stroke="#c7ebca" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

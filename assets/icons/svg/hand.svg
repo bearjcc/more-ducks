@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Steady Beak">
+  <defs>
+    <path id="hand-thumb" d="M18 46 L8 30"/>
+    <rect id="hand-palm" x="15" y="32" width="34.5" height="26" rx="10"/>
+    <rect id="hand-finger1" x="15" y="12" width="9" height="32" rx="4.5"/>
+    <rect id="hand-finger2" x="23.5" y="8" width="9" height="36" rx="4.5"/>
+    <rect id="hand-finger3" x="32" y="9" width="9" height="35" rx="4.5"/>
+    <rect id="hand-finger4" x="40.5" y="14" width="9" height="30" rx="4.5"/>
+  </defs>
+  <g id="hand-layer1">
+    <g class="outline" fill="#294039" stroke="#294039" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
+      <use href="#hand-thumb" fill="none" stroke-width="18"/>
+      <use href="#hand-palm"/>
+    </g>
+    <use id="hand-thumb-fill" href="#hand-thumb" fill="none" stroke="#ffd39a" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <use id="hand-palm-fill" href="#hand-palm" fill="#ffd39a"/>
+  </g>
+  <g id="hand-layer2">
+    <g class="outline" fill="#294039" stroke="#294039" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
+      <use href="#hand-finger1"/>
+    </g>
+    <use id="hand-finger1-fill" href="#hand-finger1" fill="#ffd39a"/>
+  </g>
+  <g id="hand-layer3">
+    <g class="outline" fill="#294039" stroke="#294039" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
+      <use href="#hand-finger2"/>
+    </g>
+    <use id="hand-finger2-fill" href="#hand-finger2" fill="#ffd39a"/>
+  </g>
+  <g id="hand-layer4">
+    <g class="outline" fill="#294039" stroke="#294039" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
+      <use href="#hand-finger3"/>
+    </g>
+    <use id="hand-finger3-fill" href="#hand-finger3" fill="#ffd39a"/>
+  </g>
+  <g id="hand-layer5">
+    <g class="outline" fill="#294039" stroke="#294039" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
+      <use href="#hand-finger4"/>
+    </g>
+    <use id="hand-finger4-fill" href="#hand-finger4" fill="#ffd39a"/>
+  </g>
+  <g id="hand-layer6">
+    <rect id="hand-palm-cover" x="15" y="34" width="34.5" height="22" rx="9" fill="#ffd39a"/>
+    <path class="shine" d="M17 16 V28" fill="none" stroke="#ffe3be" stroke-width="3" stroke-linecap="round"/>
+  </g>
+</svg>

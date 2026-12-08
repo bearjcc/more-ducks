@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Pond farm">
+  <defs>
+    <path id="bucket-handle" d="M12 24 C12 2 52 2 52 24"/>
+    <path id="bucket-pail" d="M10 24 H54 L48 54 Q32 60 16 54 Z"/>
+    <ellipse id="bucket-rim" cx="32" cy="24" rx="22" ry="7"/>
+  </defs>
+  <g id="bucket-layer1">
+    <g class="outline" fill="#294039" stroke="#294039" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
+      <use href="#bucket-handle" fill="none" stroke-width="12"/>
+    </g>
+    <use id="bucket-handle-fill" href="#bucket-handle" fill="none" stroke="#85b1a2" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g id="bucket-layer2">
+    <g class="outline" fill="#294039" stroke="#294039" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
+      <use href="#bucket-pail"/>
+    </g>
+    <use id="bucket-pail-fill" href="#bucket-pail" fill="#c3d9d1"/>
+    <path d="M13 38 Q32 43 51 38" fill="none" stroke="#85b1a2" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g id="bucket-layer3">
+    <g class="outline" fill="#294039" stroke="#294039" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
+      <use href="#bucket-rim"/>
+    </g>
+    <use id="bucket-rim-fill" href="#bucket-rim" fill="#c3d9d1"/>
+    <ellipse id="bucket-water" cx="32" cy="24.5" rx="17" ry="4" fill="#40b7ff"/>
+    <path class="shine" d="M17 30 L20 48" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+  </g>
+</svg>

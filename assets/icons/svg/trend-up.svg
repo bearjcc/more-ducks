@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Trend up">
+  <defs>
+    <path id="trend-up-line" d="M7 52 L23 35 L33 43 L48 26"/>
+    <path id="trend-up-head" d="M58 10 L56 34 L34 14 Z"/>
+  </defs>
+  <g id="trend-up-layer1">
+    <g class="outline" fill="#294039" stroke="#294039" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
+      <use href="#trend-up-line" fill="none" stroke-width="15"/>
+      <use href="#trend-up-head"/>
+    </g>
+    <use id="trend-up-line-fill" href="#trend-up-line" fill="none" stroke="#57c25f" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    <use id="trend-up-head-fill" href="#trend-up-head" fill="#57c25f"/>
+  </g>
+</svg>

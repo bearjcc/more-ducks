@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="House">
+  <defs>
+    <rect id="home-chimney" x="42" y="10" width="8" height="16"/>
+    <rect id="home-walls" x="12" y="28" width="40" height="30"/>
+    <path id="home-roof" d="M4 32 L32 7 L60 32 Z"/>
+  </defs>
+  <g id="home-layer1">
+    <g class="outline" fill="#294039" stroke="#294039" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
+      <use href="#home-chimney"/>
+    </g>
+    <use id="home-chimney-fill" href="#home-chimney" fill="#c96f00"/>
+  </g>
+  <g id="home-layer2">
+    <g class="outline" fill="#294039" stroke="#294039" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
+      <use href="#home-walls"/>
+    </g>
+    <use id="home-walls-fill" href="#home-walls" fill="#fff4e5"/>
+  </g>
+  <g id="home-layer3">
+    <g class="outline" fill="#294039" stroke="#294039" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
+      <use href="#home-roof"/>
+    </g>
+    <use id="home-roof-fill" href="#home-roof" fill="#ff5a4e"/>
+    <rect id="home-door" x="27" y="40" width="11" height="18" rx="2" fill="#40b7ff" stroke="#294039" stroke-width="3.5" stroke-linejoin="round"/>
+    <path class="shine" d="M14 27 L28 15" fill="none" stroke="#ffb3a8" stroke-width="3" stroke-linecap="round"/>
+  </g>
+</svg>

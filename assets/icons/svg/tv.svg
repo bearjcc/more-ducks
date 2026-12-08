@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="TV">
+  <defs>
+    <path id="tv-antL" d="M30 16 L20 5"/>
+    <path id="tv-antR" d="M34 16 L44 5"/>
+    <path id="tv-legs" d="M14 56 L16 52 M50 56 L48 52"/>
+    <rect id="tv-cabinet" x="5" y="16" width="54" height="38" rx="7"/>
+  </defs>
+  <g id="tv-layer1">
+    <g class="outline" fill="#294039" stroke="#294039" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
+      <use href="#tv-antL" fill="none" stroke-width="11.5"/>
+      <use href="#tv-antR" fill="none" stroke-width="11.5"/>
+      <use href="#tv-legs" fill="none" stroke-width="12"/>
+    </g>
+    <use id="tv-antL-fill" href="#tv-antL" fill="none" stroke="#85b1a2" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <use id="tv-antR-fill" href="#tv-antR" fill="none" stroke="#85b1a2" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <use id="tv-legs-fill" href="#tv-legs" fill="none" stroke="#85b1a2" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g id="tv-layer2">
+    <g class="outline" fill="#294039" stroke="#294039" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
+      <use href="#tv-cabinet"/>
+    </g>
+    <use id="tv-cabinet-fill" href="#tv-cabinet" fill="#ff9b1b"/>
+    <rect id="tv-screen" x="11" y="22" width="33" height="26" rx="5" fill="#40b7ff" stroke="#294039" stroke-width="3.5" stroke-linejoin="round"/>
+    <circle id="tv-knob1" cx="51" cy="28" r="3" fill="#ffe3be" stroke="#294039" stroke-width="3.5" stroke-linejoin="round"/>
+    <circle id="tv-knob2" cx="51" cy="39" r="3" fill="#ffe3be" stroke="#294039" stroke-width="3.5" stroke-linejoin="round"/>
+    <path class="shine" d="M16 28 Q17 26 20 26" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+  </g>
+</svg>

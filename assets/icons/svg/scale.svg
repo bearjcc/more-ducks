@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Scales">
+  <defs>
+    <path id="scale-post" d="M32 12 V50"/>
+    <path id="scale-base" d="M20 58 Q20 50 32 50 Q44 50 44 58 Z"/>
+    <path id="scale-beam" d="M10 16 H54"/>
+    <circle id="scale-pivot" cx="32" cy="13" r="5"/>
+    <path id="scale-panL" d="M1 38 H23 A11 9 0 0 1 1 38 Z"/>
+    <path id="scale-panR" d="M41 38 H63 A11 9 0 0 1 41 38 Z"/>
+  </defs>
+  <g id="scale-layer1">
+    <path d="M12 16 L5 38 M12 16 L19 38 M52 16 L45 38 M52 16 L59 38" fill="none" stroke="#294039" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g id="scale-layer2">
+    <g class="outline" fill="#294039" stroke="#294039" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
+      <use href="#scale-post" fill="none" stroke-width="13"/>
+      <use href="#scale-base"/>
+      <use href="#scale-beam" fill="none" stroke-width="13"/>
+      <use href="#scale-pivot"/>
+    </g>
+    <use id="scale-post-fill" href="#scale-post" fill="none" stroke="#ffc72c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <use id="scale-base-fill" href="#scale-base" fill="#ffc72c"/>
+    <use id="scale-beam-fill" href="#scale-beam" fill="none" stroke="#ffc72c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <use id="scale-pivot-fill" href="#scale-pivot" fill="#ffe231"/>
+  </g>
+  <g id="scale-layer3">
+    <g class="outline" fill="#294039" stroke="#294039" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
+      <use href="#scale-panL"/>
+      <use href="#scale-panR"/>
+    </g>
+    <use id="scale-panL-fill" href="#scale-panL" fill="#ffc72c"/>
+    <use id="scale-panR-fill" href="#scale-panR" fill="#ffc72c"/>
+  </g>
+</svg>

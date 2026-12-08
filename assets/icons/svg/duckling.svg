@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Duckling">
+  <defs>
+    <path id="duckling-foot" d="M22 52 L18 58 H30 L28 52 Z M34 52 L32 58 H44 L40 52 Z"/>
+    <ellipse id="duckling-body" cx="29" cy="43" rx="20" ry="13"/>
+    <path id="duckling-beak" d="M47 23 C55 22 59 26 58 29 C57 32 52 33 47 31 Z"/>
+    <circle id="duckling-head" cx="36" cy="24" r="15"/>
+    <path id="duckling-tuft" d="M33 9 C33 5 37 4 38 7"/>
+  </defs>
+  <g id="duckling-layer1">
+    <g class="outline" fill="#294039" stroke="#294039" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
+      <use href="#duckling-foot"/>
+    </g>
+    <use id="duckling-foot-fill" href="#duckling-foot" fill="#ff9b1b"/>
+  </g>
+  <g id="duckling-layer2">
+    <g class="outline" fill="#294039" stroke="#294039" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
+      <use href="#duckling-body"/>
+      <use href="#duckling-beak"/>
+      <use href="#duckling-head"/>
+      <use href="#duckling-tuft" fill="none" stroke-width="12"/>
+    </g>
+    <use id="duckling-body-fill" href="#duckling-body" fill="#ffe964"/>
+    <use id="duckling-beak-fill" href="#duckling-beak" fill="#ff9b1b"/>
+    <use id="duckling-head-fill" href="#duckling-head" fill="#ffe964"/>
+    <use id="duckling-tuft-fill" href="#duckling-tuft" fill="none" stroke="#ffe964" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path id="duckling-wing" d="M14 40 C20 44 28 44 33 41 C32 48 26 52 20 50 C16 48 14 44 14 40 Z" fill="#ffe231" stroke="#294039" stroke-width="3.5" stroke-linejoin="round"/>
+    <circle id="duckling-eye" cx="41" cy="21" r="3" fill="#294039"/>
+    <circle id="duckling-glint" cx="42" cy="20" r="1" fill="#ffffff"/>
+    <path class="shine" d="M26 18 A11 11 0 0 1 32 12" fill="none" stroke="#fff4b1" stroke-width="3" stroke-linecap="round"/>
+  </g>
+</svg>

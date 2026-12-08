@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Bamboo">
+  <defs>
+    <path id="bamboo-leaf1" d="M27 20 C34 12 44 10 52 11 C46 19 36 22 27 20 Z"/>
+    <rect id="bamboo-stalkL" x="14" y="4" width="11" height="56" rx="3"/>
+    <rect id="bamboo-stalkR" x="34" y="12" width="11" height="48" rx="3"/>
+  </defs>
+  <g id="bamboo-layer1">
+    <g class="outline" fill="#294039" stroke="#294039" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
+      <use href="#bamboo-leaf1"/>
+    </g>
+    <use id="bamboo-leaf1-fill" href="#bamboo-leaf1" fill="#8fd694"/>
+  </g>
+  <g id="bamboo-layer2">
+    <g class="outline" fill="#294039" stroke="#294039" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
+      <use href="#bamboo-stalkL"/>
+      <use href="#bamboo-stalkR"/>
+    </g>
+    <use id="bamboo-stalkL-fill" href="#bamboo-stalkL" fill="#57c25f"/>
+    <use id="bamboo-stalkR-fill" href="#bamboo-stalkR" fill="#57c25f"/>
+  </g>
+  <g id="bamboo-layer3">
+    <path d="M14 22 H25 M14 40 H25 M34 30 H45 M34 46 H45" fill="none" stroke="#294039" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <path class="shine" d="M18 8 V18 M18 26 V36 M38 16 V26" fill="none" stroke="#c7ebca" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+</svg>

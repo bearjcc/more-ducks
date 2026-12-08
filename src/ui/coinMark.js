@@ -1,7 +1,9 @@
 // @ts-check
 /** Shared coin token artwork (replaces 🪙 in UI). */
 
-export const COIN_TOKEN_SRC = "assets/coin-token.svg";
+import { staticAssetHref } from "../game/static-asset.js";
+
+export const COIN_TOKEN_SRC = staticAssetHref("assets/coin-token.svg");
 
 /** @param {string} [extraClass] */
 export function coinIconImg(extraClass = "") {

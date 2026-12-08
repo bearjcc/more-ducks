@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Hatchery">
+  <defs>
+    <circle id="factory-smoke" cx="51" cy="11" r="4.5"/>
+    <rect id="factory-chimney" x="43" y="16" width="9" height="20"/>
+    <path id="factory-walls" d="M5 57 V31 L17 23 V31 L29 23 V31 L41 23 V31 H58 V57 Z"/>
+  </defs>
+  <g id="factory-layer1">
+    <g class="outline" fill="#294039" stroke="#294039" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
+      <use href="#factory-smoke"/>
+      <use href="#factory-chimney"/>
+    </g>
+    <use id="factory-smoke-fill" href="#factory-smoke" fill="#ffffff"/>
+    <use id="factory-chimney-fill" href="#factory-chimney" fill="#e78200"/>
+  </g>
+  <g id="factory-layer2">
+    <g class="outline" fill="#294039" stroke="#294039" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
+      <use href="#factory-walls"/>
+    </g>
+    <use id="factory-walls-fill" href="#factory-walls" fill="#ffd39a"/>
+    <rect id="factory-win1" x="10" y="38" width="9" height="8" rx="1.5" fill="#ffe231" stroke="#294039" stroke-width="3.5" stroke-linejoin="round"/>
+    <rect id="factory-win2" x="23" y="38" width="9" height="8" rx="1.5" fill="#ffe231" stroke="#294039" stroke-width="3.5" stroke-linejoin="round"/>
+    <rect id="factory-door" x="40" y="41" width="11" height="16" rx="1.5" fill="#c96f00" stroke="#294039" stroke-width="3.5" stroke-linejoin="round"/>
+    <path class="shine" d="M9 34 L15 30" fill="none" stroke="#ffe3be" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+</svg>

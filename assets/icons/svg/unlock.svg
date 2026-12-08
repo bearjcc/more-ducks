@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Open padlock">
+  <defs>
+    <path id="unlock-shackle" d="M18 32 V18 A12 12 0 0 1 42 16"/>
+    <rect id="unlock-body" x="8" y="30" width="40" height="28" rx="6"/>
+  </defs>
+  <g id="unlock-layer1">
+    <g class="outline" fill="#294039" stroke="#294039" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
+      <use href="#unlock-shackle" fill="none" stroke-width="14"/>
+    </g>
+    <use id="unlock-shackle-fill" href="#unlock-shackle" fill="none" stroke="#85b1a2" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g id="unlock-layer2">
+    <g class="outline" fill="#294039" stroke="#294039" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
+      <use href="#unlock-body"/>
+    </g>
+    <use id="unlock-body-fill" href="#unlock-body" fill="#ffc72c"/>
+    <path id="unlock-keyhole" d="M28 38 A4.5 4.5 0 0 1 30.5 46 L32 51 H24 L25.5 46 A4.5 4.5 0 0 1 28 38 Z" fill="#294039"/>
+    <path class="shine" d="M13 36 V50" fill="none" stroke="#fff4b1" stroke-width="3.5" stroke-linecap="round"/>
+  </g>
+</svg>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Upgrades">
+  <defs>
+    <path id="upgrade-arrow" d="M32 5 L58 31 H43 V58 H21 V31 H6 Z"/>
+  </defs>
+  <g id="upgrade-layer1">
+    <g class="outline" fill="#294039" stroke="#294039" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
+      <use href="#upgrade-arrow"/>
+    </g>
+    <use id="upgrade-arrow-fill" href="#upgrade-arrow" fill="#57c25f"/>
+    <path class="shine" d="M27 34 V52" fill="none" stroke="#c7ebca" stroke-width="3.5" stroke-linecap="round"/>
+    <path class="shine" d="M14 29 L29 14" fill="none" stroke="#c7ebca" stroke-width="3.5" stroke-linecap="round"/>
+  </g>
+</svg>

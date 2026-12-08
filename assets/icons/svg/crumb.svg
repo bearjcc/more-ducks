@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Bread slice">
+  <defs>
+    <path id="crumb-crust" d="M13 57 V31 C5 29 4 13 17 10 C24 6 40 6 47 10 C60 13 59 29 51 31 V57 Z"/>
+  </defs>
+  <g id="crumb-layer1">
+    <g class="outline" fill="#294039" stroke="#294039" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
+      <use href="#crumb-crust"/>
+    </g>
+    <use id="crumb-crust-fill" href="#crumb-crust" fill="#e78200"/>
+    <path id="crumb-crumb" d="M19 52 V28 C13 27 12 17 20 15 C26 12 38 12 44 15 C52 17 51 27 45 28 V52 Z" fill="#ffe3be"/>
+    <ellipse id="crumb-hole1" cx="27" cy="26" rx="2.5" ry="2" fill="#ffd39a"/>
+    <ellipse id="crumb-hole2" cx="38" cy="36" rx="2.5" ry="2" fill="#ffd39a"/>
+    <ellipse id="crumb-hole3" cx="28" cy="44" rx="2" ry="1.6" fill="#ffd39a"/>
+    <path class="shine" d="M23 19 C26 17 30 16 34 16" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+  </g>
+</svg>

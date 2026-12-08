@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Phone">
+  <defs>
+    <rect id="phone-body" x="15" y="4" width="34" height="56" rx="7"/>
+  </defs>
+  <g id="phone-layer1">
+    <g class="outline" fill="#294039" stroke="#294039" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
+      <use href="#phone-body"/>
+    </g>
+    <use id="phone-body-fill" href="#phone-body" fill="#3d5f54"/>
+    <rect id="phone-screen" x="19.5" y="11" width="25" height="38" rx="2" fill="#40b7ff"/>
+    <path id="phone-heart" d="M32 38 C25 33 23 29 24 26 C25 22 30 22 32 25.5 C34 22 39 22 40 26 C41 29 39 33 32 38 Z" fill="#ffffff"/>
+    <circle id="phone-button" cx="32" cy="54.5" r="2.2" fill="#85b1a2"/>
+  </g>
+</svg>

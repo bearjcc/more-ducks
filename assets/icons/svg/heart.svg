@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Breeder pair">
+  <defs>
+    <path id="heart-heart" d="M32 56 C12 43 6 31 7 22 C8 12 16 7 23 7 C28 7 31 10 32 14 C33 10 36 7 41 7 C48 7 56 12 57 22 C58 31 52 43 32 56 Z"/>
+  </defs>
+  <g id="heart-layer1">
+    <g class="outline" fill="#294039" stroke="#294039" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
+      <use href="#heart-heart"/>
+    </g>
+    <use id="heart-heart-fill" href="#heart-heart" fill="#ff5a4e"/>
+    <path class="shine" d="M14 25 C13 18 17 13 22 13" fill="none" stroke="#ffb3a8" stroke-width="4" stroke-linecap="round"/>
+  </g>
+</svg>

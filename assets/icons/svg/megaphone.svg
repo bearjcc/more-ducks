@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Marketing">
+  <defs>
+    <path id="megaphone-grip" d="M17 38 L14 52 H22 L24 38 Z"/>
+    <rect id="megaphone-back" x="6" y="22" width="12" height="20" rx="3"/>
+    <path id="megaphone-horn" d="M15 24 L46 9 Q51 7 51 13 V51 Q51 57 46 55 L15 40 Z"/>
+  </defs>
+  <g id="megaphone-layer1">
+    <g class="outline" fill="#294039" stroke="#294039" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
+      <use href="#megaphone-grip"/>
+      <use href="#megaphone-back"/>
+    </g>
+    <use id="megaphone-grip-fill" href="#megaphone-grip" fill="#85b1a2"/>
+    <use id="megaphone-back-fill" href="#megaphone-back" fill="#c3d9d1"/>
+  </g>
+  <g id="megaphone-layer2">
+    <g class="outline" fill="#294039" stroke="#294039" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
+      <use href="#megaphone-horn"/>
+    </g>
+    <use id="megaphone-horn-fill" href="#megaphone-horn" fill="#ff9b1b"/>
+    <ellipse id="megaphone-mouth" cx="50" cy="32" rx="5" ry="21" fill="#c96f00" stroke="#294039" stroke-width="3.5" stroke-linejoin="round"/>
+    <path class="shine" d="M21 25 L41 15" fill="none" stroke="#ffe3be" stroke-width="3.5" stroke-linecap="round"/>
+  </g>
+</svg>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Document">
+  <defs>
+    <path id="doc-page" d="M12 6 H40 L52 18 V58 H12 Z"/>
+  </defs>
+  <g id="doc-layer1">
+    <g class="outline" fill="#294039" stroke="#294039" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
+      <use href="#doc-page"/>
+    </g>
+    <use id="doc-page-fill" href="#doc-page" fill="#ffffff"/>
+    <path id="doc-fold" d="M40 6 V18 H52 Z" fill="#bfe7ff" stroke="#294039" stroke-width="3.5" stroke-linejoin="round"/>
+    <path d="M19 26 H44 M19 34 H44 M19 42 H44 M19 50 H34" fill="none" stroke="#85b1a2" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

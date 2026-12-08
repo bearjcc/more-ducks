@@ -1,0 +1,68 @@
+{
+  "hud": {
+    "iconGear": "gear",
+    "iconDuck": "duck",
+    "iconSun": "sun",
+    "iconMoon": "moon"
+  },
+  "TAB_ICONS": {
+    "dashboard": "chart",
+    "flock": "flock",
+    "upgrades": "upgrade",
+    "hype": "megaphone",
+    "regions": "globe",
+    "collections": "book"
+  },
+  "PRODUCER_ICONS": {
+    "duckling": "duckling",
+    "nestbox": "nest",
+    "breeder": "heart",
+    "pondfarm": "bucket",
+    "hatchery": "factory",
+    "datapond": "satellite",
+    "recursive": "infinity",
+    "singularity": "spiral"
+  },
+  "UPGRADE_ICONS": {
+    "steadybeak": "hand",
+    "quickquack": "bolt",
+    "promptcache": "crumb",
+    "autofeeder": "crumb",
+    "ducklingcamp": "duckling",
+    "stalebread": "crumb",
+    "nestopt": "nest",
+    "quantweights": "scale",
+    "opensource": "unlock",
+    "distilled": "flask",
+    "syntheticcrumbs": "crumb",
+    "alignment": "compass",
+    "scalinglaws": "trend-up",
+    "pondexpansion": "bucket",
+    "recursiveboost": "infinity",
+    "manifest": "wave",
+    "foiegras": "doc",
+    "duckchain": "chain",
+    "crumbfi": "crumb",
+    "omnivore": "utensils",
+    "lastcrumb": "crumb",
+    "selfgoverning": "temple",
+    "oceanswarm": "wave"
+  },
+  "HYPE_ICONS": {
+    "businesscards": "briefcase",
+    "signflipper": "flip",
+    "billboards": "sign",
+    "socialmedia": "phone",
+    "blogtour": "mic",
+    "launch": "tv",
+    "viral": "flame"
+  },
+  "REGION_ICONS": {
+    "home": "home",
+    "europe": "leaf",
+    "asia": "bamboo",
+    "australia": "desert",
+    "ocean": "wave",
+    "space": "rocket"
+  }
+}

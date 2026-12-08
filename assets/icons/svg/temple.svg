@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Temple">
+  <defs>
+    <rect id="temple-col1" x="10.5" y="27" width="7" height="23"/>
+    <rect id="temple-col2" x="21.8" y="27" width="7" height="23"/>
+    <rect id="temple-col3" x="35.2" y="27" width="7" height="23"/>
+    <rect id="temple-col4" x="46.5" y="27" width="7" height="23"/>
+    <rect id="temple-steps" x="5" y="50" width="54" height="8" rx="1.5"/>
+    <rect id="temple-lintel" x="7" y="22" width="50" height="6" rx="1"/>
+    <path id="temple-roof" d="M4 22 L32 5 L60 22 Z"/>
+  </defs>
+  <g id="temple-layer1">
+    <g class="outline" fill="#294039" stroke="#294039" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
+      <use href="#temple-col1"/>
+      <use href="#temple-col2"/>
+      <use href="#temple-col3"/>
+      <use href="#temple-col4"/>
+      <use href="#temple-steps"/>
+      <use href="#temple-lintel"/>
+      <use href="#temple-roof"/>
+    </g>
+    <use id="temple-col1-fill" href="#temple-col1" fill="#fff4e5"/>
+    <use id="temple-col2-fill" href="#temple-col2" fill="#fff4e5"/>
+    <use id="temple-col3-fill" href="#temple-col3" fill="#fff4e5"/>
+    <use id="temple-col4-fill" href="#temple-col4" fill="#fff4e5"/>
+    <use id="temple-steps-fill" href="#temple-steps" fill="#ffd39a"/>
+    <use id="temple-lintel-fill" href="#temple-lintel" fill="#ffd39a"/>
+    <use id="temple-roof-fill" href="#temple-roof" fill="#ffb24e"/>
+  </g>
+  <g id="temple-layer2">
+    <path class="shine" d="M20 18 L32 11" fill="none" stroke="#ffe3be" stroke-width="3" stroke-linecap="round"/>
+  </g>
+</svg>

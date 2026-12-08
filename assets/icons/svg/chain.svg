@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Chain">
+  <defs>
+    <path id="chain-link1" d="M12.81 39.88 L19.88 32.81 A8 8 0 0 1 31.19 32.81 L31.19 32.81 A8 8 0 0 1 31.19 44.12 L24.12 51.19 A8 8 0 0 1 12.81 51.19 L12.81 51.19 A8 8 0 0 1 12.81 39.88 Z"/>
+    <path id="chain-link2" d="M32.81 19.88 L39.88 12.81 A8 8 0 0 1 51.19 12.81 L51.19 12.81 A8 8 0 0 1 51.19 24.12 L44.12 31.19 A8 8 0 0 1 32.81 31.19 L32.81 31.19 A8 8 0 0 1 32.81 19.88 Z"/>
+  </defs>
+  <g id="chain-layer1">
+    <g class="outline" fill="#294039" stroke="#294039" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
+      <use href="#chain-link1" fill="none" stroke-width="14"/>
+    </g>
+    <use id="chain-link1-fill" href="#chain-link1" fill="none" stroke="#ffc72c" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g id="chain-layer2">
+    <g class="outline" fill="#294039" stroke="#294039" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
+      <use href="#chain-link2" fill="none" stroke-width="14"/>
+    </g>
+    <use id="chain-link2-fill" href="#chain-link2" fill="none" stroke="#ffc72c" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g id="chain-layer3">
+    <path d="M30.5 39 L35 34.5" fill="none" stroke="#294039" stroke-width="14" stroke-linecap="butt"/>
+    <path d="M30.5 39 L35 34.5" fill="none" stroke="#ffc72c" stroke-width="6" stroke-linecap="butt"/>
+  </g>
+</svg>

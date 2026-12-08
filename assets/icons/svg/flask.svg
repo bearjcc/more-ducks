@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Flask">
+  <defs>
+    <path id="flask-glass" d="M23 6 H41 V12 H38 V24 L53 50 Q56 58 46 58 H18 Q8 58 11 50 L26 24 V12 H23 Z"/>
+  </defs>
+  <g id="flask-layer1">
+    <g class="outline" fill="#294039" stroke="#294039" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
+      <use href="#flask-glass"/>
+    </g>
+    <use id="flask-glass-fill" href="#flask-glass" fill="#e5f5ff"/>
+    <path id="flask-liquid" d="M19.5 38 C26 35 32 41 44.5 38 L50.7 48 Q53 55 46 55 H18 Q11 55 13.3 48 Z" fill="#57c25f"/>
+    <circle id="flask-bubble1" cx="28" cy="47" r="2.5" fill="#c7ebca"/>
+    <circle id="flask-bubble2" cx="37" cy="43" r="1.8" fill="#c7ebca"/>
+    <circle id="flask-bubble3" cx="36" cy="28" r="2.5" fill="#e5f5ff" stroke="#294039" stroke-width="3.5" stroke-linejoin="round"/>
+    <path class="shine" d="M30 14 V25 L22 40" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+  </g>
+</svg>

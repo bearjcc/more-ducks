@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Microphone">
+  <defs>
+    <path id="mic-cradle" d="M16 28 A16 16 0 0 0 48 28"/>
+    <path id="mic-stem" d="M32 44 V56"/>
+    <path id="mic-foot" d="M22 58 H42"/>
+    <rect id="mic-capsule" x="21" y="4" width="22" height="34" rx="11"/>
+  </defs>
+  <g id="mic-layer1">
+    <g class="outline" fill="#294039" stroke="#294039" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
+      <use href="#mic-cradle" fill="none" stroke-width="12"/>
+      <use href="#mic-stem" fill="none" stroke-width="12"/>
+      <use href="#mic-foot" fill="none" stroke-width="12"/>
+    </g>
+    <use id="mic-cradle-fill" href="#mic-cradle" fill="none" stroke="#85b1a2" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <use id="mic-stem-fill" href="#mic-stem" fill="none" stroke="#85b1a2" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <use id="mic-foot-fill" href="#mic-foot" fill="none" stroke="#85b1a2" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g id="mic-layer2">
+    <g class="outline" fill="#294039" stroke="#294039" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
+      <use href="#mic-capsule"/>
+    </g>
+    <use id="mic-capsule-fill" href="#mic-capsule" fill="#c3d9d1"/>
+    <path d="M23 15 H41 M23 22 H41 M23 29 H41" fill="none" stroke="#85b1a2" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path class="shine" d="M26 9 A8 8 0 0 1 30 7" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+</svg>

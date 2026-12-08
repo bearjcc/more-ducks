@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Data pond">
+  <defs>
+    <path id="satellite-stand" d="M12 58 L20 42 H28 L34 58 Z"/>
+    <path id="satellite-bowl" d="M5 35 A22 15 0 0 0 49 35 Z" transform="rotate(45 27 35)"/>
+    <ellipse id="satellite-rim" cx="27" cy="35" rx="22" ry="7" transform="rotate(45 27 35)"/>
+    <path id="satellite-arm" d="M27 35 L38 24"/>
+    <circle id="satellite-feed" cx="40" cy="22" r="4.5"/>
+    <path id="satellite-signal1" d="M47 8 A10 10 0 0 1 56 17"/>
+  </defs>
+  <g id="satellite-layer1">
+    <g class="outline" fill="#294039" stroke="#294039" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
+      <use href="#satellite-stand"/>
+    </g>
+    <use id="satellite-stand-fill" href="#satellite-stand" fill="#85b1a2"/>
+  </g>
+  <g id="satellite-layer2">
+    <g class="outline" fill="#294039" stroke="#294039" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
+      <use href="#satellite-bowl"/>
+      <use href="#satellite-rim"/>
+    </g>
+    <use id="satellite-bowl-fill" href="#satellite-bowl" fill="#c3d9d1"/>
+    <use id="satellite-rim-fill" href="#satellite-rim" fill="#ffffff"/>
+    <ellipse id="satellite-inner" cx="27" cy="35.5" rx="16" ry="4" transform="rotate(45 27 35)" fill="#e5f5ff"/>
+  </g>
+  <g id="satellite-layer3">
+    <g class="outline" fill="#294039" stroke="#294039" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
+      <use href="#satellite-arm" fill="none" stroke-width="11.5"/>
+      <use href="#satellite-feed"/>
+    </g>
+    <use id="satellite-arm-fill" href="#satellite-arm" fill="none" stroke="#85b1a2" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <use id="satellite-feed-fill" href="#satellite-feed" fill="#ff9b1b"/>
+  </g>
+  <g id="satellite-layer4">
+    <g class="outline" fill="#294039" stroke="#294039" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
+      <use href="#satellite-signal1" fill="none" stroke-width="11.5"/>
+    </g>
+    <use id="satellite-signal1-fill" href="#satellite-signal1" fill="none" stroke="#40b7ff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

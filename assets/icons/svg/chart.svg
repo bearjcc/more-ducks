@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Stats">
+  <defs>
+    <rect id="chart-bar1" x="8" y="34" width="12" height="22" rx="2.5"/>
+    <rect id="chart-bar2" x="26" y="22" width="12" height="34" rx="2.5"/>
+    <rect id="chart-bar3" x="44" y="8" width="12" height="48" rx="2.5"/>
+  </defs>
+  <g id="chart-layer1">
+    <g class="outline" fill="#294039" stroke="#294039" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
+      <use href="#chart-bar1"/>
+      <use href="#chart-bar2"/>
+      <use href="#chart-bar3"/>
+    </g>
+    <use id="chart-bar1-fill" href="#chart-bar1" fill="#40b7ff"/>
+    <use id="chart-bar2-fill" href="#chart-bar2" fill="#57c25f"/>
+    <use id="chart-bar3-fill" href="#chart-bar3" fill="#ff9b1b"/>
+    <path class="shine" d="M12 39 V50" fill="none" stroke="#bfe7ff" stroke-width="3" stroke-linecap="round"/>
+    <path class="shine" d="M30 27 V50" fill="none" stroke="#c7ebca" stroke-width="3" stroke-linecap="round"/>
+    <path class="shine" d="M48 13 V50" fill="none" stroke="#ffe3be" stroke-width="3" stroke-linecap="round"/>
+  </g>
+</svg>
