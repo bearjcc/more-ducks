@@ -3,7 +3,7 @@
 import { BASIC_ANSWERS, TIERS } from "../data/quacks.js";
 import { BASIC_QUESTIONS, META_QUESTIONS } from "../data/questions.js";
 import { DUCK_THOUGHTS, DUCK_FACTS } from "../data/thoughts.js";
-import { ERAS } from "../data/eras.js";
+import { ACTS } from "../data/eras.js";
 const TOTAL_WEIGHT = BASIC_ANSWERS.reduce((s, [, w]) => s + w, 0);
 
 /**
@@ -12,9 +12,9 @@ const TOTAL_WEIGHT = BASIC_ANSWERS.reduce((s, [, w]) => s + w, 0);
  * the final era (HANDOFF.md §1.2).
  */
 
-export const META_GATE_DUCKS = ERAS[4].duckThreshold;
+export const META_GATE_DUCKS = ACTS[4].duckThreshold;
 
-export const META_FULL_DUCKS = ERAS[ERAS.length - 1].duckThreshold;
+export const META_FULL_DUCKS = ACTS[ACTS.length - 1].duckThreshold;
 
 const META_MAX_CHANCE = 0.5;
 
@@ -143,10 +143,6 @@ export function pickAnswer(score, coherence = 0, totalDucksEver = 0, rng = Math.
   void totalDucksEver;
   return tierWrap(score)(pickRawAnswer(rng));
 }
-
-/** @deprecated use pickAnswer */
-
-export const pickQuack = pickAnswer;
 
 /**
  * Pick basic or meta question by progress; no repeat within the last five.

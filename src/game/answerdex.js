@@ -32,5 +32,3 @@ export function isCatalogAnswer(baseAnswer) {
   return BASIC_ANSWERS.some(([text]) => text === baseAnswer);
 }
 
-/** @deprecated use isCatalogAnswer */
-export const isCatalogQuack = isCatalogAnswer;

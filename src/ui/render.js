@@ -3,7 +3,7 @@
 // motion/pondering state below. Splitting would force a shared-state file or duplicate
 // the cache, fragmenting cohesive render logic. Flat + single-purpose beats artificial seams.
 import { formatNumber } from "../game/format.js";
-import { ERAS } from "../data/eras.js";
+import { ACTS } from "../data/eras.js";
 import { syncThemeColor } from "./theme.js";
 import {
   appendChatAnswer,
@@ -23,7 +23,14 @@ import {
 import { announceToast } from "./toast.js";
 import { sfxTab, sfxViewMode } from "../game/sfx.js";
 import { COIN_TOKEN_SRC, coinCostHtml } from "./coinMark.js";
-import { iconDuck, iconGear } from "./icons.js";
+import {
+  iconBread,
+  iconDuck,
+  iconGear,
+  iconForTab,
+  iconMegaphone,
+  iconTrendUp,
+} from "./icons.js";
 /** @type {Record<string, HTMLElement|null>} */
 const els = {};
 /** @type {boolean|null} */
@@ -370,6 +377,23 @@ function initHudChrome() {
   if (els.settingsGear) els.settingsGear.innerHTML = iconGear();
   const duckIcon = document.querySelector(".counter--ducks .counter__icon");
   if (duckIcon) duckIcon.innerHTML = iconDuck();
+  document.querySelectorAll(".tab[data-tab]").forEach((tab) => {
+    const key = tab.getAttribute("data-tab");
+    const iconEl = tab.querySelector(".tab__icon");
+    if (iconEl && key) iconEl.innerHTML = iconForTab(key);
+  });
+  document.querySelectorAll(".dash-stat").forEach((stat) => {
+    const iconEl = stat.querySelector(".dash-stat__icon");
+    if (!iconEl) return;
+    if (stat.classList.contains("dash-stat--hype")) iconEl.innerHTML = iconMegaphone();
+    else if (stat.classList.contains("dash-stat--feed")) iconEl.innerHTML = iconBread();
+    else if (stat.classList.contains("dash-stat--ducks")) iconEl.innerHTML = iconDuck();
+    else if (stat.classList.contains("dash-stat--dps")) iconEl.innerHTML = iconTrendUp();
+  });
+  const feedBtn = byId("duck-feed-btn");
+  if (feedBtn) feedBtn.innerHTML = iconDuck();
+  const rateIcon = document.querySelector(".panel-toolbar__rate .rate-icon");
+  if (rateIcon) rateIcon.innerHTML = iconDuck();
 }
 
 /** Close management panel (chat-only layout). */
@@ -452,7 +476,7 @@ export function flashCard(root) {
  * @param {number} era
  */
 export function applyEra(era) {
-  const def = ERAS[era] || ERAS[0];
+  const def = ACTS[era] || ACTS[0];
   document.body.dataset.era = String(def.id);
   document.body.dataset.totalDucks = String(document.body.dataset.totalDucks || "1");
   applyActTier(era);

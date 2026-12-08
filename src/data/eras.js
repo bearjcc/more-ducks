@@ -96,4 +96,3 @@ export const ACTS = [
 ];
 
 /** @deprecated Use ACTS — kept so existing imports keep working during the refactor. */
-export const ERAS = ACTS;

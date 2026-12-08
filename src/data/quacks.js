@@ -47,8 +47,6 @@ export const BASIC_ANSWERS = [
   ["You're absolutely right!", 0.1],
 ];
 
-/** @deprecated use BASIC_ANSWERS */
-export const QUACKS = BASIC_ANSWERS;
 
 /**
  * Plain quacks and solo 🦆 are common — Answerdex tracks profession emoji and rares.

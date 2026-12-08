@@ -3,7 +3,7 @@
 import { DUCKS } from "../data/ducks.js";
 import { PRODUCERS } from "../data/producers.js";
 import { UPGRADES } from "../data/upgrades.js";
-import { ERAS } from "../data/eras.js";
+import { ACTS } from "../data/eras.js";
 import { formatNumber } from "../game/format.js";
 import { queueModal } from "./modal.js";
 const PRODUCER_NAME = Object.fromEntries(PRODUCERS.map((p) => [p.id, p.name]));
@@ -18,7 +18,7 @@ const UPGRADE_NAME = Object.fromEntries(UPGRADES.map((u) => [u.id, u.name]));
  */
 function lockedHint(u) {
   switch (u.type) {
-    case "era": return `Reach the “${ERAS[u.value].name}” era`;
+    case "era": return `Reach the “${ACTS[u.value].name}” era`;
     case "ducks": return `Make ${formatNumber(u.value)} ducks in total`;
     case "producer": return `Own ${u.count}× ${PRODUCER_NAME[u.id] || u.id}`;
     case "upgrade": return `Buy “${UPGRADE_NAME[u.id] || u.id}”`;
